@@ -10,7 +10,7 @@ export default function Accordion({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-border rounded-2xl border border-border bg-white">
+    <div className="divide-y divide-border rounded-2xl border border-border bg-surface">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         return (

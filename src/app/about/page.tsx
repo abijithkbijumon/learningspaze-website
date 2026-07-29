@@ -81,7 +81,7 @@ export default function About() {
             {values.map(({ icon: Icon, title, description }) => (
               <StaggerItem
                 key={title}
-                className="rounded-2xl border border-border bg-white p-7 text-center shadow-sm"
+                className="rounded-2xl border border-border bg-surface p-7 text-center shadow-sm"
               >
                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gradient text-white">
                   <Icon size={22} />

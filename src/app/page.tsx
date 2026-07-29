@@ -3,6 +3,7 @@ import HeroBlobs from "@/components/motion/HeroBlobs";
 import MotionLink from "@/components/motion/MotionLink";
 import Reveal from "@/components/motion/Reveal";
 import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
+import SuccessHighlight from "@/components/SuccessHighlight";
 
 const highlights = [
   {
@@ -36,26 +37,20 @@ export default function Home() {
     <>
       <section className="relative overflow-hidden bg-brand-gradient">
         <HeroBlobs />
-        <div className="relative mx-auto flex max-w-6xl flex-col items-center px-6 py-24 text-center text-white md:py-32">
-          <Reveal>
-            <span className="rounded-full bg-white/15 px-4 py-1 text-sm font-medium tracking-wide">
-              Learning, made friendlier
-            </span>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
-              We build learning products students actually enjoy using
+        <div className="relative flex max-w-6xl flex-col items-start pl-[1.65rem] pr-6 pt-0 pb-20 text-left text-[#cfd3dc] md:pb-28">
+          <Reveal className="w-full">
+            <h1 className="pt-[1.725rem] text-[1.6875rem] font-extrabold leading-tight tracking-tight sm:text-[2.025rem] md:pt-[2.3rem] md:text-[2.7rem] lg:text-[3.375rem] max-w-none">
+              Unlocking your child&apos;s fullest potential - invest time where it matters most
             </h1>
           </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-6 max-w-2xl text-lg text-white/90">
-              Learningspaze combines AI, thoughtful design, and real classroom
-              insight to make studying happier — starting with Smart Text
-              Book.
-            </p>
+          <Reveal delay={0.1}>
+            <div className="mt-[46px] flex flex-wrap items-baseline gap-x-2 font-[family-name:var(--font-caveat)] text-[2.25rem] font-bold text-[#cfd3dc] md:text-[2.8125rem]">
+              <span>We help in your child learninig</span>
+              <SuccessHighlight />
+            </div>
           </Reveal>
           <Reveal delay={0.3}>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center justify-start gap-4">
               <MotionLink
                 href="/contact"
                 whileHover={{ scale: 1.04, backgroundColor: "rgba(255,255,255,0.1)" }}
@@ -84,7 +79,7 @@ export default function Home() {
           {highlights.map(({ icon: Icon, title, description }) => (
             <StaggerItem
               key={title}
-              className="rounded-2xl border border-border bg-white p-6 shadow-sm"
+              className="rounded-2xl border border-border bg-surface p-6 shadow-sm"
             >
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-gradient text-white">
                 <Icon size={22} />

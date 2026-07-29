@@ -105,7 +105,7 @@ export default function PricingSection() {
           <StaggerItem
             key={plan.name}
             lift={false}
-            className={`relative flex flex-col rounded-2xl border bg-white p-8 shadow-sm ${
+            className={`relative flex flex-col rounded-2xl border bg-surface p-8 shadow-sm ${
               plan.featured ? "border-accent shadow-lg lg:-translate-y-2" : "border-border"
             }`}
           >

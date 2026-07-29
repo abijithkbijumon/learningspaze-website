@@ -20,7 +20,7 @@ export default function ContactForm() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl border border-border bg-white p-8 text-center shadow-sm"
+          className="rounded-2xl border border-border bg-surface p-8 text-center shadow-sm"
         >
           <motion.span
             initial={{ scale: 0 }}
@@ -45,7 +45,7 @@ export default function ContactForm() {
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.3 }}
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-border bg-white p-8 shadow-sm"
+          className="rounded-2xl border border-border bg-surface p-8 shadow-sm"
         >
           <div className="grid gap-6 sm:grid-cols-2">
             <div>

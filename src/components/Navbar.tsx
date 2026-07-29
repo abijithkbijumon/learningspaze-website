@@ -28,7 +28,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b bg-white/80 backdrop-blur transition-shadow duration-300 ${
+      className={`sticky top-0 z-50 border-b bg-background/80 backdrop-blur transition-shadow duration-300 ${
         scrolled ? "border-border shadow-sm" : "border-transparent"
       }`}
     >
@@ -96,7 +96,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-border bg-white md:hidden"
+            className="overflow-hidden border-t border-border bg-background md:hidden"
           >
             <div className="flex flex-col gap-1 px-6 py-4">
               {links.map((link) => (

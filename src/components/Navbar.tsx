@@ -42,7 +42,7 @@ export default function Navbar() {
             L
           </span>
           <span className="font-[family-name:var(--font-caveat)] text-2xl font-bold text-foreground">
-            learningspaze
+            learning spaze
           </span>
         </Link>
 

@@ -16,7 +16,7 @@ export default function Footer() {
               L
             </span>
             <span className="font-[family-name:var(--font-caveat)] text-xl font-bold text-foreground">
-              learningspaze
+              learning spaze
             </span>
           </Link>
           <p className="mt-4 max-w-sm text-sm text-muted">

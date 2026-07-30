@@ -39,8 +39,12 @@ export default function Home() {
         <HeroBlobs />
         <div className="relative flex max-w-6xl flex-col items-start pl-[1.65rem] pr-6 pt-0 pb-20 text-left text-[#cfd3dc] md:pb-28">
           <Reveal className="w-full">
-            <h1 className="pt-[1.725rem] text-[1.6875rem] font-extrabold leading-tight tracking-tight sm:text-[2.025rem] md:pt-[2.3rem] md:text-[2.7rem] lg:text-[3.375rem] max-w-none">
-              Unlocking your child&apos;s fullest potential - invest time where it matters most
+            <h1 className="pt-[1.725rem] text-[1.6875rem] font-semibold leading-tight tracking-tight sm:text-[2.025rem] md:pt-[2.3rem] md:text-[2.7rem] lg:text-[3.375rem] max-w-none">
+              Unlocking your child&apos;s fullest
+              <br />
+              potential - invest time
+              <br />
+              where it matters most
             </h1>
           </Reveal>
           <Reveal delay={0.1}>

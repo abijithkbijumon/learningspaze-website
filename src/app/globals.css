@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #1a1c28;
-  --surface: #22242f;
-  --foreground: #e8eaf0;
-  --muted: #9599b3;
-  --border: #262a40;
+  --background: #ffffff;
+  --surface: #f9fafb;
+  --foreground: #404040;
+  --muted: #6b7280;
+  --border: #e5e7eb;
 
   /* Brand accent, lifted from the product login screen */
   --accent: #0bafc5;
 
   /* Brand gradient, lifted from the product login screen */
-  --brand-gradient: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 50%, #7f00ff 100%);
+  --brand-gradient: linear-gradient(135deg, #6100c2 0%, #3a7bd5 50%, #00d2ff 100%);
 }
 
 @theme inline {

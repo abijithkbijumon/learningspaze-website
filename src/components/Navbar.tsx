@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -10,6 +11,7 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
+  { href: "/policy", label: "Policy" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -38,10 +40,15 @@ export default function Navbar() {
         }`}
       >
         <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-gradient font-bold text-white">
-            L
-          </span>
-          <span className="font-[family-name:var(--font-caveat)] text-2xl font-bold text-foreground">
+          <Image
+            src="/LS logo.png"
+            alt="Learning Spaze logo"
+            width={596}
+            height={418}
+            className="h-[2.7rem] w-auto"
+            priority
+          />
+          <span className="font-[family-name:var(--font-caveat)] text-[1.8rem] font-bold text-foreground">
             learning spaze
           </span>
         </Link>

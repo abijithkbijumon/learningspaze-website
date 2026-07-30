@@ -160,7 +160,7 @@ export default function PricingSection() {
               whileTap={{ scale: 0.97 }}
               className={`mt-8 rounded-lg px-6 py-3 text-center text-sm font-semibold ${
                 plan.featured
-                  ? "bg-brand-gradient text-white shadow-lg"
+                  ? "bg-button text-white shadow-lg"
                   : "border border-border text-foreground"
               }`}
             >

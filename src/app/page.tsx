@@ -81,7 +81,7 @@ export default function Home() {
               key={title}
               className="rounded-2xl border border-border bg-surface p-6 shadow-sm"
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-gradient text-white">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-button-signup text-white">
                 <Icon size={22} />
               </span>
               <h3 className="mt-5 font-semibold text-foreground">{title}</h3>
@@ -104,7 +104,7 @@ export default function Home() {
             href="/contact"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
-            className="rounded-lg bg-brand-gradient px-8 py-3 font-semibold text-white shadow-lg"
+            className="rounded-lg bg-button-signup px-8 py-3 font-semibold text-white shadow-lg"
           >
             Contact us
           </MotionLink>

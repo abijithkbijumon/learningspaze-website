@@ -12,6 +12,12 @@
 
   /* Brand gradient, lifted from the product login screen */
   --brand-gradient: linear-gradient(135deg, #6100c2 0%, #3a7bd5 50%, #00d2ff 100%);
+
+  /* Button color */
+  --button: #5230c9;
+
+  /* Sign up button color */
+  --button-signup: #2797e3;
 }
 
 @theme inline {
@@ -21,6 +27,8 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-accent: var(--accent);
+  --color-button: var(--button);
+  --color-button-signup: var(--button-signup);
   --font-sans: var(--font-poppins);
   --font-caveat: var(--font-caveat);
 }

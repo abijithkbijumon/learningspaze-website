@@ -37,7 +37,7 @@ export default function Contact() {
             <h2 className="text-2xl font-bold text-foreground">
               Contact details
             </h2>
-            <p className="mt-3 text-muted">
+            <p className="mt-3 text-muted sm:whitespace-nowrap">
               Prefer to reach out directly? Use any of the details below.
             </p>
 

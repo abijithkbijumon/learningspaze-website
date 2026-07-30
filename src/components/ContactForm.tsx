@@ -120,7 +120,7 @@ export default function ContactForm() {
             type="submit"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="mt-8 w-full rounded-lg bg-brand-gradient px-6 py-3 font-semibold text-white shadow-lg sm:w-auto"
+            className="mt-8 w-full rounded-lg bg-button px-6 py-3 font-semibold text-white shadow-lg sm:w-auto"
           >
             Send message
           </motion.button>

@@ -9,8 +9,8 @@ import MotionLink from "@/components/motion/MotionLink";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/policy", label: "Policy" },
   { href: "/contact", label: "Contact" },
 ];
@@ -80,7 +80,7 @@ export default function Navbar() {
             href={SIGNUP_URL}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
-            className="rounded-lg bg-brand-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-lg"
+            className="rounded-lg bg-button-signup px-5 py-2.5 text-sm font-semibold text-white shadow-lg"
           >
             Sign Up
           </MotionLink>
@@ -126,7 +126,7 @@ export default function Navbar() {
               <Link
                 href={SIGNUP_URL}
                 onClick={() => setOpen(false)}
-                className="rounded-lg bg-brand-gradient px-3 py-2 text-center text-sm font-semibold text-white"
+                className="rounded-lg bg-button-signup px-3 py-2 text-center text-sm font-semibold text-white"
               >
                 Sign Up
               </Link>

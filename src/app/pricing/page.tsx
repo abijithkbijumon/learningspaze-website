@@ -80,7 +80,7 @@ export default function Pricing() {
             href="/contact"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
-            className="rounded-lg bg-brand-gradient px-8 py-3 font-semibold text-white shadow-lg"
+            className="rounded-lg bg-button px-8 py-3 font-semibold text-white shadow-lg"
           >
             Contact us
           </MotionLink>

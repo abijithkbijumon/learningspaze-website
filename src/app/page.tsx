@@ -8,25 +8,25 @@ import SuccessHighlight from "@/components/SuccessHighlight";
 const highlights = [
   {
     icon: ClipboardList,
-    title: "Plan",
+    title: "AI Plan",
     description:
       "We map out a personalized study plan tailored to your pace and goals.",
   },
   {
     icon: BookOpen,
-    title: "Learn",
+    title: "AI Learn",
     description:
       "Work through interactive, AI-guided lessons built from your own textbook.",
   },
   {
     icon: CheckCircle2,
-    title: "Check",
+    title: "AI Check",
     description:
       "Quick checks and quizzes confirm what's landed and what needs another look.",
   },
   {
     icon: RefreshCcw,
-    title: "Correction",
+    title: "AI Correction",
     description:
       "Targeted feedback closes the gaps, so every round of learning builds on the last.",
   },
@@ -71,11 +71,11 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-6 py-20">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold text-foreground">
-            Why Learningspaze
+            Why Learning Space
           </h2>
           <p className="mt-4 text-muted">
             Every student moves through the same four-stage journey with us:
-            Plan, Learn, Check, Correction.
+            AI Plan, AI Learn, AI Check, AI Correction.
           </p>
         </Reveal>
 

@@ -11,7 +11,7 @@ const container: Variants = {
 };
 
 const item: Variants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 12 },
   show: {
     opacity: 1,
     y: 0,
@@ -42,7 +42,7 @@ export function StaggerContainer({
 export function StaggerItem({
   children,
   className,
-  lift = true,
+  lift = false,
 }: {
   children: ReactNode;
   className?: string;
@@ -52,7 +52,7 @@ export function StaggerItem({
     <motion.div
       className={className}
       variants={item}
-      whileHover={lift ? { y: -6 } : undefined}
+      whileHover={lift ? { y: -2 } : undefined}
       transition={{ type: "spring", stiffness: 300, damping: 22 }}
     >
       {children}

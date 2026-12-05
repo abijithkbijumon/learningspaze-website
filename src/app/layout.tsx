@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
-import { Poppins, Caveat } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const poppins = Poppins({
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  style: ["italic"],
-  variable: "--font-poppins",
+  variable: "--font-geist",
 });
 
-const caveat = Caveat({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-caveat",
+  variable: "--font-geist-mono",
 });
 
 export const metadata: Metadata = {
@@ -30,11 +28,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${caveat.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="flex min-h-full flex-col bg-background text-foreground">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+        >
+          Skip to content
+        </a>
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

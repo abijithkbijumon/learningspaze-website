@@ -1,115 +1,203 @@
 import Image from "next/image";
-import { BookOpen, ClipboardList, RefreshCcw, CheckCircle2 } from "lucide-react";
-import HeroBlobs from "@/components/motion/HeroBlobs";
-import MotionLink from "@/components/motion/MotionLink";
+import { ArrowRight, BookOpen, CheckCircle2, ClipboardList, RefreshCcw } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
 import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
-import SuccessHighlight from "@/components/SuccessHighlight";
+import Button from "@/components/ui/Button";
+import { Container, Heading, Section, SIGNUP_URL } from "@/components/ui/Container";
 
 const highlights = [
   {
     icon: ClipboardList,
     title: "AI Plan",
-    description:
-      "We map out a personalized study plan tailored to your pace and goals.",
+    description: "A personalized study plan tailored to your child's pace and goals.",
   },
   {
     icon: BookOpen,
     title: "AI Learn",
-    description:
-      "Work through interactive, AI-guided lessons built from your own textbook.",
+    description: "Interactive, AI-guided lessons built from their own textbook.",
   },
   {
     icon: CheckCircle2,
     title: "AI Check",
-    description:
-      "Quick checks and quizzes confirm what's landed and what needs another look.",
+    description: "Quick checks and quizzes show what's landed and what needs another look.",
   },
   {
     icon: RefreshCcw,
     title: "AI Correct",
-    description:
-      "Targeted feedback closes the gaps, so every round of learning builds on the last.",
+    description: "Targeted feedback closes the gaps, so every round builds on the last.",
   },
+];
+
+const steps = [
+  { n: "01", title: "Pick the textbook", body: "Choose the subject and chapter your child is studying at school." },
+  { n: "02", title: "Learn in short loops", body: "Plan, learn, check and correct, one chapter at a time." },
+  { n: "03", title: "See real progress", body: "Clear insights show what's understood and where to spend time next." },
+];
+
+const plan = [
+  { label: "Chapter 4 · Photosynthesis", state: "done" },
+  { label: "Quick check · 8 questions", state: "done" },
+  { label: "Revisit: light reactions", state: "now" },
+  { label: "Chapter 5 · Respiration", state: "next" },
 ];
 
 export default function Home() {
   return (
     <>
-      <section className="relative overflow-hidden bg-brand-gradient">
-        <HeroBlobs />
-        <div className="relative flex max-w-6xl flex-col items-start pl-[1.65rem] pr-6 pt-0 pb-20 text-left text-white md:pb-28">
-          <Reveal className="w-full">
-            <h1 className="pt-[1.725rem] text-[1.1rem] font-semibold leading-tight tracking-tight sm:text-[1.7rem] md:pt-[2.3rem] md:text-[2.3rem] lg:text-[2.8rem] max-w-none">
-              Unlocking your child&apos;s fullest potential
-              <br />
-              - invest time where it matters most
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-border">
+        <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" />
+        <Container className="relative grid items-center gap-14 py-20 md:py-28 lg:grid-cols-[1.1fr_1fr]">
+          <Reveal>
+            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs text-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-2" />
+              AI-assisted learning for school students
+            </p>
+            <h1 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
+              Unlock your child&apos;s fullest potential.
             </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+              Invest time where it matters most. Learning Spaze plans, teaches,
+              checks and corrects — built around the textbook your child
+              already uses.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button href={SIGNUP_URL}>
+                Start free <ArrowRight size={16} />
+              </Button>
+              <Button href="/pricing" variant="secondary">
+                See pricing
+              </Button>
+            </div>
+            <p className="mt-6 text-sm text-muted">Free Starter plan · No card required</p>
           </Reveal>
-          <Reveal delay={0.1}>
-            <div className="mt-[66px] flex flex-wrap items-baseline gap-x-2 font-[family-name:var(--font-caveat)] text-[2.25rem] font-bold text-white md:text-[2.8125rem]">
-              <span>We help in your child learninig</span>
-              <SuccessHighlight />
+
+          <Reveal delay={0.1} className="relative">
+            <div className="rounded-2xl border border-border bg-background p-2 shadow-[0_1px_0_rgba(0,0,0,0.04),0_24px_48px_-24px_rgba(17,12,46,0.18)]">
+              <div className="rounded-xl bg-surface p-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs text-muted">Today&apos;s plan</p>
+                    <p className="mt-1 font-semibold">Biology · Class 9</p>
+                  </div>
+                  <Image
+                    src="/Highfive.png"
+                    alt=""
+                    width={720}
+                    height={752}
+                    className="h-14 w-auto"
+                    priority
+                  />
+                </div>
+                <ul className="mt-6 space-y-2">
+                  {plan.map((p) => (
+                    <li
+                      key={p.label}
+                      className={`flex items-center gap-3 rounded-lg border px-4 py-3 text-sm ${
+                        p.state === "now"
+                          ? "border-accent/30 bg-accent-soft text-foreground"
+                          : "border-border bg-background text-muted"
+                      }`}
+                    >
+                      <span
+                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                          p.state === "done"
+                            ? "bg-foreground text-white"
+                            : p.state === "now"
+                              ? "border-2 border-accent"
+                              : "border border-border"
+                        }`}
+                      >
+                        {p.state === "done" && <CheckCircle2 size={12} />}
+                      </span>
+                      <span className={p.state === "done" ? "line-through decoration-border" : ""}>
+                        {p.label}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6">
+                  <div className="flex justify-between text-xs text-muted">
+                    <span>Chapter mastery</span>
+                    <span className="font-mono">72%</span>
+                  </div>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-border">
+                    <div className="h-full w-[72%] rounded-full bg-brand-gradient" />
+                  </div>
+                </div>
+              </div>
             </div>
           </Reveal>
-        </div>
+        </Container>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <h2 className="text-5xl font-bold text-foreground">
-            Why Learning Spaze
-          </h2>
-        </Reveal>
-
-        <Reveal className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-4">
-          <p className="text-[1.6rem] font-semibold text-muted">
-            AI-Assist PLCC learning, Student driven Success
-          </p>
-          <Image
-            src="/Highfive.png"
-            alt="High five celebrating student success"
-            width={720}
-            height={752}
-            className="h-[6.4rem] w-auto shrink-0 object-contain sm:h-32"
+      {/* Why */}
+      <Section>
+        <Reveal>
+          <Heading
+            eyebrow="Why Learning Spaze"
+            title="AI-assisted PLCC learning. Student-driven success."
+            description="Four steps that repeat for every chapter: Plan, Learn, Check, Correct."
           />
         </Reveal>
-
-        <StaggerContainer className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {highlights.map(({ icon: Icon, title, description }) => (
+        <StaggerContainer className="mt-14 grid overflow-hidden rounded-xl border border-border sm:grid-cols-2 lg:grid-cols-4">
+          {highlights.map(({ icon: Icon, title, description }, i) => (
             <StaggerItem
               key={title}
-              className="rounded-2xl border border-border bg-surface p-6 shadow-sm"
+              className={`bg-background p-8 transition-colors hover:bg-surface ${
+                i > 0 ? "border-t border-border sm:border-t-0" : ""
+              } ${i % 2 === 1 ? "sm:border-l" : ""} ${i >= 2 ? "sm:border-t lg:border-t-0" : ""} ${
+                i === 2 ? "lg:border-l" : ""
+              } border-border`}
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-button-signup text-white">
-                <Icon size={22} />
-              </span>
-              <h3 className="mt-5 font-semibold text-foreground">{title}</h3>
-              <p className="mt-2 text-sm text-muted">{description}</p>
+              <Icon size={22} strokeWidth={1.6} className="text-accent" />
+              <h3 className="mt-6 font-semibold">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
             </StaggerItem>
           ))}
         </StaggerContainer>
-      </section>
+      </Section>
 
-      <section className="bg-surface">
-        <Reveal className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-6 py-20 text-center">
-          <h2 className="max-w-2xl text-3xl font-bold text-foreground">
-            Ready to see what friendlier learning looks like?
-          </h2>
-          <p className="max-w-xl text-muted">
-            Get in touch and we&apos;ll walk you through Smart Text Book and
-            what we&apos;re building next.
-          </p>
-          <MotionLink
-            href="/contact"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            className="rounded-lg bg-button-signup px-8 py-3 font-semibold text-white shadow-lg"
-          >
-            Contact us
-          </MotionLink>
+      {/* How it works */}
+      <Section className="bg-surface">
+        <Reveal>
+          <Heading eyebrow="How it works" title="From textbook to confidence in three steps." />
         </Reveal>
-      </section>
+        <StaggerContainer className="mt-14 grid gap-10 md:grid-cols-3">
+          {steps.map((s) => (
+            <StaggerItem key={s.n} className="border-t border-foreground pt-6">
+              <span className="font-mono text-sm text-muted">{s.n}</span>
+              <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{s.body}</p>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
+      </Section>
+
+      {/* CTA */}
+      <Section>
+        <Reveal className="relative overflow-hidden rounded-2xl bg-foreground px-8 py-16 text-white md:px-16">
+          <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-gradient opacity-40 blur-3xl" />
+          <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+            <div className="max-w-xl">
+              <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+                See what friendlier learning looks like.
+              </h2>
+              <p className="mt-4 text-white/70">
+                We&apos;ll walk you through Smart Text Book and what we&apos;re building next.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button href="/contact" variant="inverse">
+                Book a demo
+              </Button>
+              <Button href={SIGNUP_URL} variant="inverse-ghost">
+                Start free <ArrowRight size={16} />
+              </Button>
+            </div>
+          </div>
+        </Reveal>
+      </Section>
     </>
   );
 }

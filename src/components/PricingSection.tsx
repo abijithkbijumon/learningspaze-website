@@ -3,10 +3,9 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-import MotionLink from "@/components/motion/MotionLink";
+import Button from "@/components/ui/Button";
+import { SIGNUP_URL } from "@/components/ui/Container";
 import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
-
-const SIGNUP_URL = "http://learningspaze.in/siginup";
 
 type Plan = {
   name: string;
@@ -73,99 +72,88 @@ export default function PricingSection() {
 
   return (
     <div>
-      <div className="flex items-center justify-center gap-4">
-        <span
-          className={`text-sm font-medium transition-colors ${!yearly ? "text-foreground" : "text-muted"}`}
-        >
-          Monthly
-        </span>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={yearly}
-          aria-label="Toggle yearly billing"
-          onClick={() => setYearly((v) => !v)}
-          className="relative h-7 w-14 shrink-0 rounded-full bg-brand-gradient p-1"
-        >
-          <motion.span
-            animate={{ x: yearly ? 28 : 0 }}
-            transition={{ type: "spring", stiffness: 400, damping: 30 }}
-            className="block h-5 w-5 rounded-full bg-white shadow"
-          />
-        </button>
-        <span
-          className={`text-sm font-medium transition-colors ${yearly ? "text-foreground" : "text-muted"}`}
-        >
-          Yearly <span className="text-accent">(save ~30%)</span>
-        </span>
+      <div className="flex justify-start">
+        <div role="group" aria-label="Billing period" className="inline-flex rounded-lg border border-border bg-surface p-1 text-sm">
+          {[
+            { label: "Monthly", value: false },
+            { label: "Yearly · save ~30%", value: true },
+          ].map((opt) => (
+            <button
+              key={opt.label}
+              type="button"
+              aria-pressed={yearly === opt.value}
+              onClick={() => setYearly(opt.value)}
+              className="relative h-9 rounded-md px-4 font-medium"
+            >
+              {yearly === opt.value && (
+                <motion.span
+                  layoutId="billing-pill"
+                  className="absolute inset-0 rounded-md border border-border bg-background shadow-sm"
+                  transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                />
+              )}
+              <span className={`relative ${yearly === opt.value ? "text-foreground" : "text-muted"}`}>
+                {opt.label}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
 
-      <StaggerContainer className="mt-12 grid gap-8 lg:grid-cols-3">
+      <StaggerContainer className="mt-10 grid gap-6 lg:grid-cols-3">
         {plans.map((plan) => (
           <StaggerItem
             key={plan.name}
-            lift={false}
-            className={`relative flex flex-col rounded-2xl border bg-surface p-8 shadow-sm ${
-              plan.featured ? "border-accent shadow-lg lg:-translate-y-2" : "border-border"
+            className={`relative flex flex-col rounded-xl border p-8 ${
+              plan.featured ? "border-foreground bg-foreground text-white" : "border-border bg-background"
             }`}
           >
-            {plan.featured && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-gradient px-4 py-1 text-xs font-semibold text-white">
-                Most popular
-              </span>
-            )}
-
-            <h3 className="text-lg font-semibold text-foreground">
-              {plan.name}
-            </h3>
-            <p className="mt-2 text-sm text-muted">{plan.tagline}</p>
-
-            <div className="mt-6">
-              {plan.custom ? (
-                <span className="text-3xl font-bold text-foreground">
-                  Custom
+            <div className="flex items-center justify-between">
+              <h3 className="font-semibold">{plan.name}</h3>
+              {plan.featured && (
+                <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium">
+                  Most popular
                 </span>
-              ) : (
-                <>
-                  <span className="text-3xl font-bold text-foreground">
-                    {plan.monthly === 0
-                      ? "Free"
-                      : `₹${yearly ? plan.yearly : plan.monthly}`}
-                  </span>
-                  {plan.monthly !== 0 && (
-                    <span className="text-sm text-muted">
-                      {" "}
-                      /{yearly ? "yr" : "mo"}
-                    </span>
-                  )}
-                </>
+              )}
+            </div>
+            <p className={`mt-2 text-sm ${plan.featured ? "text-white/70" : "text-muted"}`}>
+              {plan.tagline}
+            </p>
+
+            <div className="mt-8 flex items-baseline gap-1">
+              <span className="text-4xl font-semibold tracking-tight">
+                {plan.custom
+                  ? "Custom"
+                  : plan.monthly === 0
+                    ? "Free"
+                    : `₹${yearly ? plan.yearly : plan.monthly}`}
+              </span>
+              {!plan.custom && plan.monthly !== 0 && (
+                <span className={`text-sm ${plan.featured ? "text-white/60" : "text-muted"}`}>
+                  /{yearly ? "yr" : "mo"}
+                </span>
               )}
             </div>
 
-            <ul className="mt-6 flex-1 space-y-3">
+            <ul className={`mt-8 flex-1 space-y-3 border-t pt-8 ${plan.featured ? "border-white/15" : "border-border"}`}>
               {plan.features.map((feature) => (
                 <li
                   key={feature}
-                  className="flex items-start gap-2 text-sm text-muted"
+                  className={`flex items-start gap-3 text-sm ${plan.featured ? "text-white/85" : "text-muted"}`}
                 >
-                  <Check size={16} className="mt-0.5 shrink-0 text-accent" />
+                  <Check size={16} className={`mt-0.5 shrink-0 ${plan.featured ? "text-white" : "text-accent"}`} />
                   {feature}
                 </li>
               ))}
             </ul>
 
-            <MotionLink
+            <Button
               href={plan.ctaHref}
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className={`mt-8 rounded-lg px-6 py-3 text-center text-sm font-semibold ${
-                plan.featured
-                  ? "bg-button text-white shadow-lg"
-                  : "border border-border text-foreground"
-              }`}
+              variant={plan.featured ? "inverse" : "secondary"}
+              className="mt-10 w-full"
             >
               {plan.ctaLabel}
-            </MotionLink>
+            </Button>
           </StaggerItem>
         ))}
       </StaggerContainer>

@@ -3,23 +3,23 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import MotionLink from "@/components/motion/MotionLink";
+import Button from "@/components/ui/Button";
+import { SIGNUP_URL } from "@/components/ui/Container";
 
 const links = [
-  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/pricing", label: "Pricing" },
   { href: "/policy", label: "Policy" },
   { href: "/contact", label: "Contact" },
 ];
 
-const SIGNUP_URL = "http://learningspaze.in/siginup";
-
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -30,106 +30,92 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b bg-background/80 backdrop-blur transition-shadow duration-300 ${
-        scrolled ? "border-border shadow-sm" : "border-transparent"
+      className={`sticky top-0 z-50 border-b bg-background/80 backdrop-blur-md transition-colors duration-300 ${
+        scrolled || open ? "border-border" : "border-transparent"
       }`}
     >
-      <div
-        className={`mx-auto flex max-w-6xl items-center justify-between px-6 transition-[padding] duration-300 ${
-          scrolled ? "py-3" : "py-4"
-        }`}
-      >
-        <Link href="/" className="flex items-center gap-2">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <Image
             src="/LS logo.png"
-            alt="Learning Spaze logo"
+            alt=""
             width={596}
             height={418}
-            className="h-[2.7rem] w-auto"
+            className="h-8 w-auto"
             priority
           />
-          <span className="font-[family-name:var(--font-caveat)] text-[1.8rem] font-bold text-foreground">
-            learning spaze
+          <span className="text-[15px] font-semibold tracking-tight text-foreground">
+            Learning Spaze
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="group relative py-2 text-sm font-medium text-muted transition-colors hover:text-accent"
-            >
-              {link.label}
-              <span className="absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-0 bg-brand-gradient transition-transform duration-300 ease-out group-hover:scale-x-100" />
-            </Link>
-          ))}
+        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+          {links.map((link) => {
+            const active = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={`rounded-md px-3 py-2 text-sm transition-colors ${
+                  active ? "text-foreground" : "text-muted hover:text-foreground"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <MotionLink
-            href="/contact"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            className="rounded-lg border border-border px-5 py-2.5 text-sm font-semibold text-foreground"
-          >
-            Get in touch
-          </MotionLink>
-
-          <MotionLink
-            href={SIGNUP_URL}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            className="rounded-lg bg-button-signup px-5 py-2.5 text-sm font-semibold text-white shadow-lg"
-          >
-            Sign Up
-          </MotionLink>
+        <div className="hidden items-center gap-2 md:flex">
+          <Button href="/contact" variant="ghost" size="sm">
+            Book a demo
+          </Button>
+          <Button href={SIGNUP_URL} size="sm">
+            Sign up
+          </Button>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="text-foreground md:hidden"
-          aria-label="Toggle menu"
+          className="-mr-2 flex h-11 w-11 items-center justify-center text-foreground md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
         >
-          {open ? <X size={24} /> : <Menu size={24} />}
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
       <AnimatePresence>
         {open && (
           <motion.nav
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-border bg-background md:hidden"
+            aria-label="Mobile"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "calc(100dvh - 4rem)" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden bg-background md:hidden"
           >
-            <div className="flex flex-col gap-1 px-6 py-4">
+            <div className="flex h-full flex-col px-6 py-6">
               {links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-muted hover:bg-surface hover:text-accent"
+                  className="border-b border-border py-4 text-2xl font-medium tracking-tight text-foreground"
                 >
                   {link.label}
                 </Link>
               ))}
-              <Link
-                href="/contact"
-                onClick={() => setOpen(false)}
-                className="mt-2 rounded-lg border border-border px-3 py-2 text-center text-sm font-semibold text-foreground"
-              >
-                Get in touch
-              </Link>
-              <Link
-                href={SIGNUP_URL}
-                onClick={() => setOpen(false)}
-                className="rounded-lg bg-button-signup px-3 py-2 text-center text-sm font-semibold text-white"
-              >
-                Sign Up
-              </Link>
+              <div className="mt-auto grid gap-3">
+                <Button href="/contact" variant="secondary" onClick={() => setOpen(false)}>
+                  Book a demo
+                </Button>
+                <Button href={SIGNUP_URL} onClick={() => setOpen(false)}>
+                  Sign up
+                </Button>
+              </div>
             </div>
           </motion.nav>
         )}

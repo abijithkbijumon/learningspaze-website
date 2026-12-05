@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Accordion from "@/components/Accordion";
-import HeroBlobs from "@/components/motion/HeroBlobs";
-import MotionLink from "@/components/motion/MotionLink";
 import Reveal from "@/components/motion/Reveal";
 import PricingSection from "@/components/PricingSection";
+import Button from "@/components/ui/Button";
+import { Heading, PageHeader, Section } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
   title: "Pricing — Learningspaze",
@@ -37,55 +37,35 @@ const faqs = [
 export default function Pricing() {
   return (
     <>
-      <section className="relative overflow-hidden bg-brand-gradient">
-        <HeroBlobs />
-        <Reveal className="relative mx-auto max-w-4xl px-6 py-20 text-center text-white">
-          <h1 className="text-4xl font-bold md:text-5xl">
-            Simple, transparent pricing
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/90">
-            Start free, upgrade when you&apos;re ready, and move to a school
-            plan whenever your institution needs it.
-          </p>
-        </Reveal>
-      </section>
+      <PageHeader
+        eyebrow="Pricing"
+        title="Simple, transparent pricing."
+        description="Start free, upgrade when you're ready, and move to a school plan whenever your institution needs it."
+      />
 
-      <section className="mx-auto max-w-6xl px-6 py-20">
+      <Section>
         <PricingSection />
-      </section>
+      </Section>
 
-      <section className="bg-surface">
-        <div className="mx-auto max-w-3xl px-6 py-20">
-          <Reveal className="text-center">
-            <h2 className="text-3xl font-bold text-foreground">
-              Frequently asked questions
-            </h2>
+      <Section className="border-t border-border">
+        <div className="grid gap-12 md:grid-cols-[1fr_1.6fr]">
+          <Reveal>
+            <Heading
+              eyebrow="FAQ"
+              title="Frequently asked questions."
+              description="Still deciding? Talk to us and we'll help you find the right plan."
+            />
+            <div className="mt-8">
+              <Button href="/contact" variant="secondary">
+                Contact us
+              </Button>
+            </div>
           </Reveal>
-          <Reveal delay={0.1} className="mt-10">
+          <Reveal delay={0.1}>
             <Accordion items={faqs} />
           </Reveal>
         </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-20 text-center">
-        <Reveal className="flex flex-col items-center gap-6">
-          <h2 className="max-w-2xl text-3xl font-bold text-foreground">
-            Still deciding?
-          </h2>
-          <p className="max-w-xl text-muted">
-            Talk to us and we&apos;ll help you find the right plan for how
-            you study.
-          </p>
-          <MotionLink
-            href="/contact"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            className="rounded-lg bg-button px-8 py-3 font-semibold text-white shadow-lg"
-          >
-            Contact us
-          </MotionLink>
-        </Reveal>
-      </section>
+      </Section>
     </>
   );
 }

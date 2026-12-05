@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
-import HeroBlobs from "@/components/motion/HeroBlobs";
 import Reveal from "@/components/motion/Reveal";
-import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
+import { Heading, PageHeader, Section } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
   title: "Contact — Learningspaze",
@@ -12,61 +11,47 @@ export const metadata: Metadata = {
 };
 
 const contactDetails = [
-  { icon: Mail, label: "Email", value: "hello@learningspaze.com" },
-  { icon: Phone, label: "Phone", value: "+91 00000 00000" },
-  { icon: MapPin, label: "Location", value: "Kerala, India" },
+  { icon: Mail, label: "Email", value: "hello@learningspaze.com", href: "mailto:hello@learningspaze.com" },
+  { icon: MapPin, label: "Location", value: "Kerala, India", href: undefined },
 ];
 
 export default function Contact() {
   return (
     <>
-      <section className="relative overflow-hidden bg-brand-gradient">
-        <HeroBlobs />
-        <Reveal className="relative mx-auto max-w-4xl px-6 py-20 text-center text-white">
-          <h1 className="text-4xl font-bold md:text-5xl">Get in touch</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/90">
-            Questions about Smart Text Book, partnership ideas, or just want
-            to say hi? We&apos;d love to hear from you.
-          </p>
-        </Reveal>
-      </section>
+      <PageHeader
+        eyebrow="Contact"
+        title="Get in touch."
+        description="Questions about Smart Text Book, partnership ideas, or a demo for your school? We'd love to hear from you."
+      />
 
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-          <Reveal y={16}>
-            <h2 className="text-2xl font-bold text-foreground">
-              Contact details
-            </h2>
-            <p className="mt-3 text-muted sm:whitespace-nowrap">
-              Prefer to reach out directly? Use any of the details below.
-            </p>
-
-            <StaggerContainer className="mt-8 space-y-6">
-              {contactDetails.map(({ icon: Icon, label, value }) => (
-                <StaggerItem
-                  key={label}
-                  className="flex items-start gap-4"
-                  lift={false}
-                >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-white">
-                    <Icon size={20} />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">
-                      {label}
-                    </p>
-                    <p className="text-sm text-muted">{value}</p>
-                  </div>
-                </StaggerItem>
+      <Section>
+        <div className="grid gap-14 lg:grid-cols-[1fr_1.5fr]">
+          <Reveal>
+            <Heading title="Talk to the team." description="We usually reply within one working day." />
+            <dl className="mt-10 divide-y divide-border border-y border-border">
+              {contactDetails.map(({ icon: Icon, label, value, href }) => (
+                <div key={label} className="flex items-center gap-4 py-5">
+                  <Icon size={18} strokeWidth={1.6} className="text-accent" />
+                  <dt className="w-20 text-sm text-muted">{label}</dt>
+                  <dd className="text-sm font-medium">
+                    {href ? (
+                      <a href={href} className="underline decoration-border underline-offset-4 hover:decoration-foreground">
+                        {value}
+                      </a>
+                    ) : (
+                      value
+                    )}
+                  </dd>
+                </div>
               ))}
-            </StaggerContainer>
+            </dl>
           </Reveal>
 
-          <Reveal delay={0.15} y={16}>
+          <Reveal delay={0.1}>
             <ContactForm />
           </Reveal>
         </div>
-      </section>
+      </Section>
     </>
   );
 }

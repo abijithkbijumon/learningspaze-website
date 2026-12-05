@@ -10,7 +10,7 @@ export default function Accordion({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-border rounded-2xl border border-border bg-surface">
+    <div className="divide-y divide-border border-y border-border">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         return (
@@ -18,10 +18,10 @@ export default function Accordion({ items }: { items: FaqItem[] }) {
             <button
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : index)}
-              className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+              className="flex w-full items-center justify-between gap-4 py-5 text-left"
               aria-expanded={isOpen}
             >
-              <span className="font-semibold text-foreground">
+              <span className="font-medium text-foreground">
                 {item.question}
               </span>
               <motion.span
@@ -41,7 +41,7 @@ export default function Accordion({ items }: { items: FaqItem[] }) {
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="px-6 pb-5 text-sm text-muted">
+                  <p className="pb-5 pr-8 leading-relaxed text-muted">
                     {item.answer}
                   </p>
                 </motion.div>

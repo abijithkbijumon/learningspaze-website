@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Heart, Lightbulb, Target } from "lucide-react";
-import HeroBlobs from "@/components/motion/HeroBlobs";
 import Reveal from "@/components/motion/Reveal";
 import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
+import { Heading, PageHeader, Section } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
   title: "About — Learningspaze",
@@ -34,67 +34,51 @@ const values = [
 export default function About() {
   return (
     <>
-      <section className="relative overflow-hidden bg-brand-gradient">
-        <HeroBlobs />
-        <Reveal className="relative mx-auto max-w-4xl px-6 py-20 text-center text-white">
-          <h1 className="text-4xl font-bold md:text-5xl">
-            Make learning… friendlier, happier
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/90">
-            Learningspaze was founded on a simple belief: studying doesn&apos;t
-            have to feel like a burden. It can feel like progress.
-          </p>
-        </Reveal>
-      </section>
+      <PageHeader
+        eyebrow="About us"
+        title="Make learning friendlier, and happier."
+        description="Learningspaze was founded on a simple belief: studying doesn't have to feel like a burden. It can feel like progress."
+      />
 
-      <section className="mx-auto max-w-4xl px-6 py-20">
-        <Reveal>
-          <h2 className="text-2xl font-bold text-foreground">Our story</h2>
-          <p className="mt-4 leading-relaxed text-muted">
-            Learningspaze started with a question we kept hearing from
-            students and parents alike: why does studying feel so hard to
-            stick with? The answer wasn&apos;t more content — it was better
-            support. So we set out to build Smart Text Book, an AI-powered
-            companion that meets students exactly where they are in a
-            chapter, and helps them move forward with clarity instead of
-            overwhelm.
-          </p>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mt-4 leading-relaxed text-muted">
-            Today, we&apos;re building the tools around that experience —
-            practice questions, progress tracking, and educator dashboards —
-            all with the same goal: make learning feel friendlier, one
-            chapter at a time.
-          </p>
-        </Reveal>
-      </section>
-
-      <section className="bg-surface">
-        <div className="mx-auto max-w-6xl px-6 py-20">
+      <Section>
+        <div className="grid gap-12 md:grid-cols-[1fr_2fr]">
           <Reveal>
-            <h2 className="text-center text-2xl font-bold text-foreground">
-              What we value
-            </h2>
+            <Heading eyebrow="Our story" title="Better support, not more content." />
           </Reveal>
-          <StaggerContainer className="mt-12 grid gap-8 md:grid-cols-3">
-            {values.map(({ icon: Icon, title, description }) => (
-              <StaggerItem
-                key={title}
-                className="rounded-2xl border border-border bg-surface p-7 text-center shadow-sm"
-              >
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-brand-gradient text-white">
-                  <Icon size={22} />
-                </span>
-                <h3 className="mt-5 font-semibold text-foreground">
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm text-muted">{description}</p>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+          <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-muted">
+            <p>
+              Learningspaze started with a question we kept hearing from
+              students and parents alike: why does studying feel so hard to
+              stick with? The answer wasn&apos;t more content — it was better
+              support. So we set out to build Smart Text Book, an AI-powered
+              companion that meets students exactly where they are in a
+              chapter, and helps them move forward with clarity instead of
+              overwhelm.
+            </p>
+            <p>
+              Today, we&apos;re building the tools around that experience —
+              practice questions, progress tracking, and educator dashboards —
+              all with the same goal: make learning feel friendlier, one
+              chapter at a time.
+            </p>
+          </Reveal>
         </div>
-      </section>
+      </Section>
+
+      <Section className="border-t border-border bg-surface">
+        <Reveal>
+          <Heading eyebrow="Values" title="What we value." />
+        </Reveal>
+        <StaggerContainer className="mt-14 grid gap-10 md:grid-cols-3">
+          {values.map(({ icon: Icon, title, description }) => (
+            <StaggerItem key={title} className="border-t border-foreground pt-6">
+              <Icon size={22} strokeWidth={1.6} className="text-accent" />
+              <h3 className="mt-5 text-lg font-semibold">{title}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{description}</p>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
+      </Section>
     </>
   );
 }

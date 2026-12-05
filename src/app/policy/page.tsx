@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import HeroBlobs from "@/components/motion/HeroBlobs";
 import Reveal from "@/components/motion/Reveal";
+import { PageHeader, Section } from "@/components/ui/Container";
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export const metadata: Metadata = {
   title: "Policies — Learningspaze",
@@ -75,57 +77,46 @@ const policies: Policy[] = [
 export default function PolicyPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-brand-gradient">
-        <HeroBlobs />
-        <Reveal className="relative mx-auto max-w-4xl px-6 py-20 text-center text-white">
-          <h1 className="text-4xl font-bold md:text-5xl">Policies</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/90">
-            Everything you need to know about how Learningspaze handles your
-            data and what you can expect from us.
-          </p>
-        </Reveal>
-      </section>
+      <PageHeader
+        eyebrow="Policies"
+        title="How we handle your data."
+        description="Everything you need to know about how Learningspaze handles your data and what you can expect from us."
+      />
 
-      <section className="mx-auto max-w-4xl px-6 py-20">
-        {policies.length > 1 && (
-          <Reveal className="mb-12 flex flex-wrap gap-3">
-            {policies.map((policy) => (
-              <a
-                key={policy.id}
-                href={`#${policy.id}`}
-                className="rounded-lg border border-border px-4 py-2 text-sm font-semibold text-foreground"
-              >
-                {policy.title}
-              </a>
-            ))}
-          </Reveal>
-        )}
-
-        {policies.map((policy, index) => (
+      <Section>
+        {policies.map((policy) => (
           <div
             key={policy.id}
             id={policy.id}
-            className={`scroll-mt-24 ${index > 0 ? "mt-16" : ""}`}
+            className="grid scroll-mt-24 gap-12 lg:grid-cols-[220px_1fr]"
           >
-            <Reveal delay={index * 0.05}>
-              <h2 className="text-2xl font-bold text-foreground">
-                {policy.title}
-              </h2>
-              <p className="mt-1 text-sm text-muted">
-                Last updated: {policy.updated}
-              </p>
-
-              <div className="mt-8 space-y-8">
-                {policy.sections.map((section) => (
-                  <div key={section.heading}>
-                    <h3 className="font-semibold text-foreground">
-                      {section.heading}
-                    </h3>
-                    {section.body.map((paragraph) => (
-                      <p
-                        key={paragraph}
-                        className="mt-2 leading-relaxed text-muted"
+            <aside className="lg:sticky lg:top-24 lg:self-start">
+              <p className="text-sm font-medium">{policy.title}</p>
+              <p className="mt-1 text-xs text-muted">Last updated {policy.updated}</p>
+              <nav aria-label={`${policy.title} sections`} className="mt-6 hidden lg:block">
+                <ul className="space-y-1 border-l border-border">
+                  {policy.sections.map((section) => (
+                    <li key={section.heading}>
+                      <a
+                        href={`#${slug(section.heading)}`}
+                        className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-muted transition-colors hover:border-foreground hover:text-foreground"
                       >
+                        {section.heading}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </aside>
+
+            <Reveal className="max-w-2xl">
+              <h2 className="text-3xl font-semibold tracking-tight">{policy.title}</h2>
+              <div className="mt-10 divide-y divide-border">
+                {policy.sections.map((section) => (
+                  <div key={section.heading} id={slug(section.heading)} className="scroll-mt-24 py-8 first:pt-0">
+                    <h3 className="text-lg font-semibold">{section.heading}</h3>
+                    {section.body.map((paragraph) => (
+                      <p key={paragraph} className="mt-3 leading-relaxed text-muted">
                         {paragraph}
                       </p>
                     ))}
@@ -135,7 +126,7 @@ export default function PolicyPage() {
             </Reveal>
           </div>
         ))}
-      </section>
+      </Section>
     </>
   );
 }

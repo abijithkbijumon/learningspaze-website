@@ -30,7 +30,7 @@ export default function Footer() {
             <span className="font-semibold tracking-tight">Learning Spaze</span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-            AI-assisted learning built around your child&apos;s own textbook.
+            One place to learn, only what matters — AI-assisted learning that ends fragmented content and information overload.
             Made in Kerala, India.
           </p>
           <a

@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Learningspaze — Learning, made friendlier",
+  title: "Learning Spaze — One place to learn, only what matters",
   description:
-    "Learningspaze builds AI-powered learning products, including Smart Text Book, that make studying friendlier and happier for students.",
+    "Learning Spaze solves fragmented learning content and information overload — one AI-assisted place that focuses students on what matters most.",
 };
 
 export default function RootLayout({

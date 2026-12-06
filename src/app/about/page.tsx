@@ -43,14 +43,15 @@ export default function About() {
       <Section>
         <div className="grid gap-12 md:grid-cols-[1fr_2fr]">
           <Reveal>
-            <Heading eyebrow="Our story" title="Better support, not more content." />
+            <Heading eyebrow="Our story" title="Too scattered. Too much. We set out to fix both." />
           </Reveal>
           <Reveal delay={0.1} className="space-y-5 text-lg leading-relaxed text-muted">
             <p>
               Learningspaze started with a question we kept hearing from
               students and parents alike: why does studying feel so hard to
-              stick with? The answer wasn&apos;t more content — it was better
-              support. So we set out to build Smart Text Book, an AI-powered
+              stick with? Two answers kept coming up: learning content is
+              fragmented across books, notes, videos and apps, and there&apos;s
+              simply too much of it. More content wasn&apos;t the fix — focus was. So we set out to build Smart Text Book, an AI-powered
               companion that meets students exactly where they are in a
               chapter, and helps them move forward with clarity instead of
               overwhelm.

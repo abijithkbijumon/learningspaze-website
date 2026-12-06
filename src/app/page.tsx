@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, BookOpen, CheckCircle2, ClipboardList, RefreshCcw } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, ClipboardList, Layers, RefreshCcw, Waves } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
 import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
 import Button from "@/components/ui/Button";
@@ -9,12 +9,12 @@ const highlights = [
   {
     icon: ClipboardList,
     title: "AI Plan",
-    description: "A personalized study plan tailored to your child's pace and goals.",
+    description: "One plan pulls every chapter, note and task into a single, ordered path.",
   },
   {
     icon: BookOpen,
     title: "AI Learn",
-    description: "Interactive, AI-guided lessons built from their own textbook.",
+    description: "Bite-sized lessons from their own textbook — only what this chapter needs.",
   },
   {
     icon: CheckCircle2,
@@ -28,9 +28,26 @@ const highlights = [
   },
 ];
 
+const problems = [
+  {
+    icon: Layers,
+    tag: "Problem 01",
+    title: "Fragmented learning content",
+    pain: "Textbooks, class notes, tuition sheets, videos and apps — every subject is scattered across a dozen places, and nothing connects.",
+    answer: "Learning Spaze brings it all into one place, organized around the textbook your child already uses.",
+  },
+  {
+    icon: Waves,
+    tag: "Problem 02",
+    title: "Information overload",
+    pain: "More material isn't more learning. Endless resources leave students unsure what to study, and parents unsure what's working.",
+    answer: "AI filters the noise and shows only what your child needs next — one clear step at a time.",
+  },
+];
+
 const steps = [
-  { n: "01", title: "Pick the textbook", body: "Choose the subject and chapter your child is studying at school." },
-  { n: "02", title: "Learn in short loops", body: "Plan, learn, check and correct, one chapter at a time." },
+  { n: "01", title: "Bring it together", body: "Add the textbook and chapter your child is studying — everything lives in one place." },
+  { n: "02", title: "Focus on what matters", body: "AI picks the next most useful step, so there's never a pile of material to wade through." },
   { n: "03", title: "See real progress", body: "Clear insights show what's understood and where to spend time next." },
 ];
 
@@ -51,15 +68,15 @@ export default function Home() {
           <Reveal>
             <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-accent-2" />
-              AI-assisted learning for school students
+              One place. Only what matters.
             </p>
             <h1 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
-              Unlock your child&apos;s fullest potential.
+              Less scattered. Less overwhelming. More learning.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              Invest time where it matters most. Learning Spaze plans, teaches,
-              checks and corrects — built around the textbook your child
-              already uses.
+              Study material is fragmented across books, notes and apps — and
+              there&apos;s far too much of it. Learning Spaze brings it into one
+              place and focuses your child on what matters most.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href={SIGNUP_URL}>
@@ -131,13 +148,40 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Why */}
+      {/* Problems */}
       <Section>
         <Reveal>
           <Heading
-            eyebrow="Why Learning Spaze"
-            title="AI-assisted PLCC learning. Student-driven success."
-            description="Four steps that repeat for every chapter: Plan, Learn, Check, Correct."
+            eyebrow="The problem"
+            title="Studying today is scattered and overwhelming."
+            description="Two problems hold students back more than anything else. We built Learning Spaze to solve both."
+          />
+        </Reveal>
+        <StaggerContainer className="mt-14 grid gap-6 md:grid-cols-2">
+          {problems.map(({ icon: Icon, tag, title, pain, answer }) => (
+            <StaggerItem key={title} className="flex flex-col rounded-xl border border-border bg-background p-8">
+              <div className="flex items-center justify-between">
+                <Icon size={24} strokeWidth={1.6} className="text-accent" />
+                <span className="font-mono text-xs text-muted">{tag}</span>
+              </div>
+              <h3 className="mt-6 text-2xl font-semibold tracking-tight">{title}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{pain}</p>
+              <div className="mt-8 border-t border-border pt-6">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">Our answer</p>
+                <p className="mt-2 leading-relaxed text-foreground">{answer}</p>
+              </div>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
+      </Section>
+
+      {/* Why */}
+      <Section className="border-t border-border">
+        <Reveal>
+          <Heading
+            eyebrow="How we cut through it"
+            title="One focused loop for every chapter."
+            description="Instead of more content, a clear path: Plan, Learn, Check, Correct — AI-assisted, student-driven."
           />
         </Reveal>
         <StaggerContainer className="mt-14 grid overflow-hidden rounded-xl border border-border sm:grid-cols-2 lg:grid-cols-4">
@@ -161,7 +205,7 @@ export default function Home() {
       {/* How it works */}
       <Section className="bg-surface">
         <Reveal>
-          <Heading eyebrow="How it works" title="From textbook to confidence in three steps." />
+          <Heading eyebrow="How it works" title="From scattered to focused in three steps." />
         </Reveal>
         <StaggerContainer className="mt-14 grid gap-10 md:grid-cols-3">
           {steps.map((s) => (
@@ -181,7 +225,7 @@ export default function Home() {
           <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
             <div className="max-w-xl">
               <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-                See what friendlier learning looks like.
+                Give your child one place to learn, and less to wade through.
               </h2>
               <p className="mt-4 text-white/70">
                 We&apos;ll walk you through Smart Text Book and what we&apos;re building next.

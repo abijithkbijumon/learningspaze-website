@@ -35,8 +35,9 @@ export default function Button({
     <MotionLink
       href={href}
       onClick={onClick}
-      whileTap={{ scale: 0.97 }}
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors duration-200 ${variants[variant]} ${sizes[size]} ${className}`}
+      whileHover={{ y: -1 }}
+      whileTap={{ scale: 0.97, y: 0 }}
+      className={`inline-flex items-center justify-center gap-2 group rounded-lg font-medium transition-colors duration-200 [&>svg:last-child]:transition-transform [&>svg:last-child]:duration-200 hover:[&>svg:last-child]:translate-x-0.5 ${variants[variant]} ${sizes[size]} ${className}`}
     >
       {children}
     </MotionLink>

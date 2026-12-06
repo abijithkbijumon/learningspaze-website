@@ -1,48 +1,18 @@
-import Image from "next/image";
-import { ArrowRight, BookOpen, CheckCircle2, ClipboardList, Layers, RefreshCcw, Waves } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Convergence from "@/components/home/Convergence";
+import OverloadPile from "@/components/home/OverloadPile";
 import Reveal from "@/components/motion/Reveal";
-import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
+import SplitWords from "@/components/motion/SplitWords";
+import CheckList from "@/components/home/CheckList";
+import Spotlight from "@/components/home/Spotlight";
+import StepsTimeline from "@/components/home/StepsTimeline";
 import Button from "@/components/ui/Button";
 import { Container, Heading, Section, SIGNUP_URL } from "@/components/ui/Container";
 
-const highlights = [
-  {
-    icon: ClipboardList,
-    title: "AI Plan",
-    description: "One plan pulls every chapter, note and task into a single, ordered path.",
-  },
-  {
-    icon: BookOpen,
-    title: "AI Learn",
-    description: "Bite-sized lessons from their own textbook — only what this chapter needs.",
-  },
-  {
-    icon: CheckCircle2,
-    title: "AI Check",
-    description: "Quick checks and quizzes show what's landed and what needs another look.",
-  },
-  {
-    icon: RefreshCcw,
-    title: "AI Correct",
-    description: "Targeted feedback closes the gaps, so every round builds on the last.",
-  },
-];
-
-const problems = [
-  {
-    icon: Layers,
-    tag: "Problem 01",
-    title: "Fragmented learning content",
-    pain: "Textbooks, class notes, tuition sheets, videos and apps — every subject is scattered across a dozen places, and nothing connects.",
-    answer: "Learning Spaze brings it all into one place, organized around the textbook your child already uses.",
-  },
-  {
-    icon: Waves,
-    tag: "Problem 02",
-    title: "Information overload",
-    pain: "More material isn't more learning. Endless resources leave students unsure what to study, and parents unsure what's working.",
-    answer: "AI filters the noise and shows only what your child needs next — one clear step at a time.",
-  },
+const noise = [
+  "Ch. 4 textbook PDF", "Teacher's slides (v2)", "Tuition worksheet 7", "YouTube: photosynthesis in 10 min",
+  "Group chat: 'imp questions??'", "Revision app streak", "Sample paper 2023", "Sample paper 2024",
+  "Notes photo from a friend", "Another explainer video", "Flashcards app", "Extra reference book",
 ];
 
 const steps = [
@@ -51,32 +21,25 @@ const steps = [
   { n: "03", title: "See real progress", body: "Clear insights show what's understood and where to spend time next." },
 ];
 
-const plan = [
-  { label: "Chapter 4 · Photosynthesis", state: "done" },
-  { label: "Quick check · 8 questions", state: "done" },
-  { label: "Revisit: light reactions", state: "now" },
-  { label: "Chapter 5 · Respiration", state: "next" },
-];
-
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border">
-        <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" />
-        <Container className="relative grid items-center gap-14 py-20 md:py-28 lg:grid-cols-[1.1fr_1fr]">
+      {/* Hero — fragmented → unified */}
+      <Spotlight className="border-b border-border">
+        <Container className="relative grid items-center gap-14 py-20 md:py-28 lg:grid-cols-[1fr_1.05fr]">
           <Reveal>
             <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs text-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent-2" />
+              <span className="relative flex h-1.5 w-1.5"><span className="absolute inset-0 animate-ping rounded-full bg-accent-2 opacity-70" /><span className="relative h-1.5 w-1.5 rounded-full bg-accent-2" /></span>
               One place. Only what matters.
             </p>
-            <h1 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
-              Less scattered. Less overwhelming. More learning.
+            <h1 className="mt-6 max-w-[16ch] text-4xl font-semibold leading-[1.05] tracking-tight [text-wrap:balance] sm:text-5xl md:text-6xl">
+              <SplitWords text="All your learning," />{" "}
+              <SplitWords text="in one place." delay={0.2} className="text-brand-gradient text-shimmer" />
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              Study material is fragmented across books, notes and apps — and
-              there&apos;s far too much of it. Learning Spaze brings it into one
-              place and focuses your child on what matters most.
+              Textbooks, notes, tuition sheets, videos, apps — study material is
+              scattered everywhere, and there&apos;s far too much of it. Learning
+              Spaze pulls it together and shows your child just the next step.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href={SIGNUP_URL}>
@@ -89,143 +52,57 @@ export default function Home() {
             <p className="mt-6 text-sm text-muted">Free Starter plan · No card required</p>
           </Reveal>
 
-          <Reveal delay={0.1} className="relative">
-            <div className="rounded-2xl border border-border bg-background p-2 shadow-[0_1px_0_rgba(0,0,0,0.04),0_24px_48px_-24px_rgba(17,12,46,0.18)]">
-              <div className="rounded-xl bg-surface p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-xs text-muted">Today&apos;s plan</p>
-                    <p className="mt-1 font-semibold">Biology · Class 9</p>
-                  </div>
-                  <Image
-                    src="/Highfive.png"
-                    alt=""
-                    width={720}
-                    height={752}
-                    className="h-14 w-auto"
-                    priority
-                  />
-                </div>
-                <ul className="mt-6 space-y-2">
-                  {plan.map((p) => (
-                    <li
-                      key={p.label}
-                      className={`flex items-center gap-3 rounded-lg border px-4 py-3 text-sm ${
-                        p.state === "now"
-                          ? "border-accent/30 bg-accent-soft text-foreground"
-                          : "border-border bg-background text-muted"
-                      }`}
-                    >
-                      <span
-                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                          p.state === "done"
-                            ? "bg-foreground text-white"
-                            : p.state === "now"
-                              ? "border-2 border-accent"
-                              : "border border-border"
-                        }`}
-                      >
-                        {p.state === "done" && <CheckCircle2 size={12} />}
-                      </span>
-                      <span className={p.state === "done" ? "line-through decoration-border" : ""}>
-                        {p.label}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6">
-                  <div className="flex justify-between text-xs text-muted">
-                    <span>Chapter mastery</span>
-                    <span className="font-mono">72%</span>
-                  </div>
-                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-border">
-                    <div className="h-full w-[72%] rounded-full bg-brand-gradient" />
-                  </div>
-                </div>
-              </div>
-            </div>
+          <Reveal delay={0.1}>
+            <Convergence />
           </Reveal>
         </Container>
-      </section>
+      </Spotlight>
 
-      {/* Problems */}
+      {/* Information overload — before / after */}
       <Section>
         <Reveal>
           <Heading
-            eyebrow="The problem"
-            title="Studying today is scattered and overwhelming."
-            description="Two problems hold students back more than anything else. We built Learning Spaze to solve both."
+            eyebrow="Information overload"
+            title="More material isn't more learning."
+            description="When everything looks important, nothing gets done. We cut the pile down to the one thing that moves your child forward."
           />
         </Reveal>
-        <StaggerContainer className="mt-14 grid gap-6 md:grid-cols-2">
-          {problems.map(({ icon: Icon, tag, title, pain, answer }) => (
-            <StaggerItem key={title} className="flex flex-col rounded-xl border border-border bg-background p-8">
-              <div className="flex items-center justify-between">
-                <Icon size={24} strokeWidth={1.6} className="text-accent" />
-                <span className="font-mono text-xs text-muted">{tag}</span>
-              </div>
-              <h3 className="mt-6 text-2xl font-semibold tracking-tight">{title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{pain}</p>
-              <div className="mt-8 border-t border-border pt-6">
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">Our answer</p>
-                <p className="mt-2 leading-relaxed text-foreground">{answer}</p>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-      </Section>
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
+          <Reveal className="h-full">
+            <OverloadPile items={noise} />
+          </Reveal>
 
-      {/* Why */}
-      <Section className="border-t border-border">
-        <Reveal>
-          <Heading
-            eyebrow="How we cut through it"
-            title="One focused loop for every chapter."
-            description="Instead of more content, a clear path: Plan, Learn, Check, Correct — AI-assisted, student-driven."
-          />
-        </Reveal>
-        <StaggerContainer className="mt-14 grid overflow-hidden rounded-xl border border-border sm:grid-cols-2 lg:grid-cols-4">
-          {highlights.map(({ icon: Icon, title, description }, i) => (
-            <StaggerItem
-              key={title}
-              className={`bg-background p-8 transition-colors hover:bg-surface ${
-                i > 0 ? "border-t border-border sm:border-t-0" : ""
-              } ${i % 2 === 1 ? "sm:border-l" : ""} ${i >= 2 ? "sm:border-t lg:border-t-0" : ""} ${
-                i === 2 ? "lg:border-l" : ""
-              } border-border`}
-            >
-              <Icon size={22} strokeWidth={1.6} className="text-accent" />
-              <h3 className="mt-6 font-semibold">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{description}</p>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+          <Reveal delay={0.1} className="flex flex-col rounded-2xl border border-accent/30 transition-shadow duration-300 hover:shadow-[0_32px_64px_-28px_rgba(82,48,201,0.5)] bg-background p-8 shadow-[0_24px_48px_-28px_rgba(82,48,201,0.35)]">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">With Learning Spaze</p>
+            <p className="mt-2 text-lg font-semibold">1 next step</p>
+            <div className="next-card mt-6 rounded-xl bg-accent-soft p-5">
+              <p className="flex items-center gap-2 text-xs text-muted"><span className="relative flex h-2 w-2"><span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60" /><span className="relative h-2 w-2 rounded-full bg-accent" /></span>Up next · 15 min</p>
+              <p className="mt-1 text-lg font-semibold">Revisit: light reactions</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                From their own textbook, Ch. 4 — because the last quick check showed this one hasn&apos;t landed yet.
+              </p>
+            </div>
+            <CheckList items={["Pulled from the textbook they already use", "Chosen by what they actually got wrong", "Everything else waits — out of sight"]} />
+          </Reveal>
+        </div>
       </Section>
 
       {/* How it works */}
-      <Section className="bg-surface">
+      <Section className="border-t border-border">
         <Reveal>
           <Heading eyebrow="How it works" title="From scattered to focused in three steps." />
         </Reveal>
-        <StaggerContainer className="mt-14 grid gap-10 md:grid-cols-3">
-          {steps.map((s) => (
-            <StaggerItem key={s.n} className="border-t border-foreground pt-6">
-              <span className="font-mono text-sm text-muted">{s.n}</span>
-              <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted">{s.body}</p>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+        <StepsTimeline steps={steps} />
       </Section>
 
       {/* CTA */}
       <Section>
         <Reveal className="relative overflow-hidden rounded-2xl bg-foreground px-8 py-16 text-white md:px-16">
-          <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-gradient opacity-40 blur-3xl" />
+          <div aria-hidden className="cta-glow absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-gradient opacity-40 blur-3xl" />
           <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
             <div className="max-w-xl">
               <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-                Give your child one place to learn, and less to wade through.
+                <SplitWords inView text="Give your child one place to learn, and less to wade through." />
               </h2>
               <p className="mt-4 text-white/70">
                 We&apos;ll walk you through Smart Text Book and what we&apos;re building next.

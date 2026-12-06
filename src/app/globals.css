@@ -68,8 +68,51 @@ body {
   background-size: 22px 22px;
 }
 
+/* Accent-coloured dot grid revealed under the hero spotlight */
+.bg-grid-accent {
+  background-image: radial-gradient(var(--accent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.35;
+}
+
+/* Gradient that slowly sweeps across headline text */
+.text-shimmer > span > span {
+  background: linear-gradient(110deg, #6100c2, #3a7bd5, #00d2ff, #3a7bd5, #6100c2);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 8s linear infinite;
+}
+@keyframes shimmer {
+  to { background-position: -300% 0; }
+}
+
+/* Soft breathing ring on the "next step" card */
+.next-card {
+  animation: breathe 3.2s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(82, 48, 201, 0); }
+  50% { box-shadow: 0 0 0 6px rgba(82, 48, 201, 0.08); }
+}
+
+/* Slow drift for the CTA glow */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-40px, 30px) scale(1.15); }
+}
+.cta-glow {
+  animation: drift 12s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .cta-glow,
+  .next-card,
+  .text-shimmer > span > span {
+    animation: none;
   }
 }

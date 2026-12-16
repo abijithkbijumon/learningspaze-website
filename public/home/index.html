@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smartbook: study workspace for CBSE Class 11</title>
+<meta name="description" content="Smartbook by Learning Spaze puts a Class 11 student's textbooks, notes, videos and question banks in one place and turns every chapter into a goal in hours.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Smartbook: study workspace for CBSE Class 11">
+<meta property="og:description" content="Textbooks, notes, videos and question banks in one place, with every chapter turned into a goal in hours.">
+<meta property="og:image" content="/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/home/logo.png" type="image/png">
+<meta name="theme-color" content="#f7f9f8">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/home/assets/system.css">
+<link rel="stylesheet" href="/home/assets/ui/cards.css">
+<link rel="stylesheet" href="/home/assets/motion/motion.css">
+<link rel="stylesheet" href="/home/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/home/assets/layout/layout.css">
+<link rel="stylesheet" href="/home/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f9f8; --p-surface: #ebf0ee; --p-ink: #06525c; --p-muted: #2f737d;
+  --p-accent: #06525c; --p-accent-ink: #f7f9f8; --p-action: #06525c; --p-action-ink: #f7f9f8;
+  --p-inv-bg: #06525c; --p-inv-surface: #205d66; --p-inv-ink: #f7f9f8; --p-inv-muted: #c1d0d2;
+  --p-inv-accent: #f7f9f8; --p-inv-accent-ink: #06525c; --p-inv-action: #f7f9f8; --p-inv-action-ink: #06525c;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-text: "Outfit", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="/home/assets/ui/base.css">
+<link rel="stylesheet" href="/home/assets/ui/window/fragment.css">
+<link rel="stylesheet" href="/home/assets/diagrams/diagram.css">
+<link rel="stylesheet" href="/home/app-ui.css">
+<link rel="stylesheet" href="/home/home.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/home/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/home/assets/moments/moments.js">
+<link rel="modulepreload" href="/home/assets/moments/lib.js">
+<link rel="modulepreload" href="/home/assets/moments/word-highlight/moment.js">
+<link rel="modulepreload" href="/home/assets/moments/iris-opens/moment.js">
+</head>
+<body>
+<!-- type: software (a study app for CBSE Class 11)
+     deal: hero collage, nav nav-centre, close close-word, footer footer-statement, rhythm space, buttons pill, mark: the client's logo
+     palette teal-on-paper (the first dealt was pink card-pastels; teal sits with the client's cyan-to-violet logo), type outfit
+     moments: word-highlight (#year, the 1,000-hour statement), iris-opens (#layers, the three layers on the inverse ground) -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img class="nav__img" src="/home/logo.png" alt="" width="40" height="28"><span class="nav__name">Learning Spaze</span></a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#scattered">Problems</a></div>
+      <div class="nav__item"><a class="nav__link" href="#layers">How it works</a></div>
+      <div class="nav__item"><a class="nav__link" href="/pricing">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="/about">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="/contact">Contact</a>
+      <a class="btn btn--primary" href="https://app.learningspaze.in/sigin-up">Start free</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO (collage): the words on span-5, the app window on span-6 start-7, one result card that loops -->
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Study workspace for CBSE Class 11</h1>
+        <p class="hero__lead">Smartbook by Learning Spaze keeps a student's textbooks, notes, videos and question banks in one place, and turns every chapter into a goal in hours.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="https://app.learningspaze.in/sigin-up">Start free<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/pricing">See the plans</a></div>
+        <p class="hero__proof">About 1,000 study hours for 37 to 56 chapters a year.</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="Smartbook's Subject Status for Physics: each chapter with its hours and progress, and the goal for Motion in a Plane">
+        <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Smartbook · Subject Status</span></div>
+          <div class="d-win__body">
+            <div class="d-side">
+              <span class="is-on"><i></i>Physics</span><span><i></i>Chemistry</span><span><i></i>Maths</span>
+              <span class="d-side__label">Books</span><span><i></i>Smart Textbook</span><span><i></i>BYT</span><span><i></i>Notebook</span><span><i></i>Workbook</span>
+            </div>
+            <div class="d-main">
+              <div class="d-main__head"><h4>Physics</h4><span class="d-btn">Plan today</span></div>
+              <div class="d-tabs"><span class="is-on">All 14</span><span>In progress 2</span><span>Done 1</span></div>
+              <div class="d-rows">
+                <div class="d-row"><span class="d-thumb d-ch">1</span><div><b>Units and Measurement</b><small>27 hours</small></div><span class="num">100%</span><span class="d-chip">Done</span></div>
+                <div class="d-row"><span class="d-thumb d-ch">2</span><div><b>Motion in a Straight Line</b><small>27 hours</small></div><span class="num">89%</span><span class="d-chip d-chip--low">Revising</span></div>
+                <div class="d-row"><span class="d-thumb d-ch">3</span><div><b>Motion in a Plane</b><small>27 hours</small></div><span class="num">40%</span><span class="d-chip d-chip--low">Studying</span></div>
+                <div class="d-row"><span class="d-thumb d-ch">4</span><div><b>Laws of Motion</b><small>27 hours</small></div><span class="num">0%</span><span class="d-chip d-chip--out">Not started</span></div>
+                <div class="d-row"><span class="d-thumb d-ch">5</span><div><b>Work, Energy and Power</b><small>27 hours</small></div><span class="num">0%</span><span class="d-chip d-chip--out">Not started</span></div>
+                <div class="d-row"><span class="d-thumb d-ch">6</span><div><b>Rotational Motion</b><small>27 hours</small></div><span class="num">0%</span><span class="d-chip d-chip--out">Not started</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
+          <div class="d-card__row"><h4>Motion in a Plane</h4><span class="d-chip" data-step data-step-at="4">On track</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span>Goal: <b>27 hours</b> for the chapter</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span><b>11 hours</b> done, 16 left</span></div>
+          <div class="d-note__line" data-step><i class="warn">→</i><span>Today: <b>projectile motion</b>, 2 hours</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- PROBLEM 1: scattered material, a fan-in diagram card beside the words -->
+  <section class="section" id="scattered" style="--hm: 2" aria-labelledby="scattered-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-6">
+          <p class="t-label">Problem 1</p>
+          <h2 id="scattered-h">Study material spread across eleven places</h2>
+          <p class="t-lead">Textbook, notebook, printed notes, PDFs, photos, voice notes, videos, reels, websites, AI answers and coaching notes each live in a different app.</p>
+          <p>When the explanation is not on the page being read, one search turns into ten tabs. We estimate that keeping it all in one place cuts that drift by more than 90%.</p>
+        </div>
+        <div class="span-6 start-7 frame frame--lit frame--fill">
+          <div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "alt": "Videos, reels, PDFs, group chats, AI answers and photos all flow into Smartbook and become one chapter page.", "sources": [{"label": "YouTube", "icon": "youtube", "sub": "Videos"}, {"label": "Instagram", "icon": "instagram", "sub": "Reels"}, {"label": "PDF notes", "icon": "pdf", "sub": "Coaching"}, {"label": "WhatsApp", "icon": "whatsapp", "sub": "Group chats"}, {"label": "ChatGPT", "icon": "openai", "sub": "AI answers"}, {"label": "Google Drive", "icon": "google-drive", "sub": "Photos"}], "target": {"label": "Smartbook", "icon": "ui:layers"}, "then": {"label": "One chapter", "icon": "ui:book-open", "meta": "page"}}</script></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the statement, with word-highlight -->
+  <section class="section statement" id="year" data-moment="word-highlight" aria-label="The Class 11 year">
+    <div class="wrap">
+      <p class="t-label">Problem 2</p>
+      <p class="mo-wh__text">A Class 11 year gives a student about <strong>1,000 hours</strong> for the core subjects: 18 to 27 hours a chapter. Most students, parents and teachers never see that number, so the first chapters run long and the last ones are rushed.</p>
+    </div>
+  </section>
+
+  <!-- PROBLEM 2: the time budget, two screens -->
+  <section class="section" id="hours" style="--hm: 2" aria-labelledby="hours-h">
+    <div class="wrap">
+        <div class="section-head">
+          <h2 id="hours-h">The Class 11 year in hours. <span class="muted">From 5 July to the end of February.</span></h2>
+        </div>
+        <ol class="chain grid" aria-label="From the school year to hours per chapter">
+          <li class="chain__step span-3"><img class="ic ic-32" data-icon="ui:calendar" src="/home/assets/icons/ui-calendar.svg" alt=""><span class="t-label">School year</span><span class="t-stat">239 days</span><span class="t-small">5 July to the end of February</span></li>
+          <li class="chain__step span-3"><img class="ic ic-32" data-icon="ui:clock" src="/home/assets/icons/ui-clock.svg" alt=""><span class="t-label">Study time</span><span class="t-stat">1,200 h</span><span class="t-small">After exams, holidays and leave</span></li>
+          <li class="chain__step span-3"><img class="ic ic-32" data-icon="ui:book-open" src="/home/assets/icons/ui-book-open.svg" alt=""><span class="t-label">Core subjects</span><span class="t-stat">1,000 h</span><span class="t-small">200 hours go to English and Computer Science</span></li>
+          <li class="chain__step chain__step--end span-3"><img class="ic ic-32" data-icon="ui:hourglass" src="/home/assets/icons/ui-hourglass.svg" alt=""><span class="t-label">Per chapter</span><span class="t-stat">18 to 27 h</span><span class="t-small">Depending on the stream</span></li>
+        </ol>
+      <div class="grid grid--top tables">
+        <div class="span-6 stack-4">
+          <h3>Where the 1,200 hours come from</h3>
+          <table class="tbl">
+            <thead><tr><th scope="col">Days</th><th scope="col">Count</th><th scope="col">Hours a day</th><th scope="col">Hours</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">School days</th><td>118</td><td>4</td><td>472</td></tr>
+              <tr><th scope="row">Weekend days</th><td>61</td><td>8</td><td>488</td></tr>
+              <tr><th scope="row">Holidays</th><td>30</td><td>8</td><td>240</td></tr>
+              <tr class="tbl__total"><th scope="row">Study days</th><td>209</td><td></td><td>1,200</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="span-6 start-7 frame frame--lit hours-frame">
+          <div class="d-win" role="img" aria-label="Smartbook's study plan: hours a chapter by stream">
+            <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Smartbook · Hours a chapter by stream</span></div>
+            <div class="d-main">
+              <div class="d-rows">
+                <div class="d-row d-row--hrs"><div><b>Physics, Chemistry, Maths</b><small>37 chapters</small></div><span class="num">27 h each</span></div>
+                <div class="d-row d-row--hrs"><div><b>Physics, Chemistry, Biology</b><small>42 chapters</small></div><span class="num">24 h each</span></div>
+                <div class="d-row d-row--hrs"><div><b>All four</b><small>56 chapters</small></div><span class="num">18 h each</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE THREE LAYERS on the inverse ground, with iris-opens -->
+  <section class="section ground-inverse" id="layers" data-moment="iris-opens" data-moment-opts='{"from": "base"}' style="--hm: 2" aria-labelledby="layers-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="layers-h">Three layers in one workspace. <span class="muted">Layers 1 and 2 gather the material, layer 3 keeps the hours.</span></h2>
+      </div>
+      <div class="grid layers">
+        <a class="card layer span-4" href="#upload">
+          <span class="layer__icons"><img class="ic ic-40" data-icon="pdf" src="/home/assets/icons/pdf.svg" alt=""><img class="ic ic-40" data-icon="ui:calendar" src="/home/assets/icons/ui-calendar.svg" alt=""><img class="ic ic-40" data-icon="ui:clock" src="/home/assets/icons/ui-clock.svg" alt=""></span>
+          <span class="t-label">Layer 1</span>
+          <h3>Uploads chapters and exam dates</h3>
+          <p>Each chapter, its exam portion, the study time a student has and the exam dates.</p>
+          <span class="layer__solves">Scattered material</span>
+        </a>
+        <a class="card layer span-4" href="#create">
+          <span class="layer__icons"><img class="ic ic-40" data-icon="ui:book-open" src="/home/assets/icons/ui-book-open.svg" alt=""><img class="ic ic-40" data-icon="youtube" src="/home/assets/icons/youtube.svg" alt=""><img class="ic ic-40" data-icon="ui:notebook-pen" src="/home/assets/icons/ui-notebook-pen.svg" alt=""></span>
+          <span class="t-label">Layer 2</span>
+          <h3>Turns chapters into study material</h3>
+          <p>Smart Textbook, BYT, Notebook, Workbook and learning aids, made from each chapter.</p>
+          <span class="layer__solves">Scattered material</span>
+        </a>
+        <a class="card layer span-4" href="#manage">
+          <span class="layer__icons"><img class="ic ic-40" data-icon="ui:chart-column" src="/home/assets/icons/ui-chart-column.svg" alt=""><img class="ic ic-40" data-icon="ui:target" src="/home/assets/icons/ui-target.svg" alt=""><img class="ic ic-40" data-icon="ui:calendar-check" src="/home/assets/icons/ui-calendar-check.svg" alt=""></span>
+          <span class="t-label">Layer 3</span>
+          <h3>Plans the year in hours</h3>
+          <p>Hours left, Subject Status and confidence on every chapter, with what to study today.</p>
+          <span class="layer__solves">The time budget</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYER 1: split, steps on the left, the exam portion window on the right -->
+  <section class="section" id="upload" aria-labelledby="upload-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-6">
+          <p class="t-label">Layer 1</p>
+          <h2 id="upload-h">The upload page and exam portion</h2>
+          <p class="t-lead">Upload a chapter once. Smartbook indexes it against the exam portion, then asks for study hours and exam dates.</p>
+          <ol class="ticks">
+            <li>Upload a chapter PDF</li>
+            <li>Tick the exam portion</li>
+            <li>Set the study time</li>
+            <li>Add the exam dates</li>
+          </ol>
+        </div>
+        <div class="span-6 start-7 frame frame--lit frame--fill">
+          <div class="stage stage--fade-b"><div class="at-corner to-edge" style="--ax:40px;--ay:40px">
+            <div class="d-win d-win--wide" role="img" aria-label="The exam portion of Motion in a Plane, with its sections ticked">
+              <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Smartbook · Exam portion</span></div>
+              <div class="d-main">
+                <div class="d-main__head"><h4>Motion in a Plane</h4><span class="d-btn">Save portion</span></div>
+                <div class="d-tabs"><span class="is-on">Half-yearly</span><span>Annual</span></div>
+                <div class="d-rows">
+                  <div class="d-row d-row--tick"><span class="d-box is-on">✓</span><div><b>3.2 Scalars and vectors</b><small>Pages 31 to 33</small></div></div>
+                  <div class="d-row d-row--tick"><span class="d-box is-on">✓</span><div><b>3.4 Addition of vectors</b><small>Pages 34 to 36</small></div></div>
+                  <div class="d-row d-row--tick"><span class="d-box is-on">✓</span><div><b>3.6 Motion in a plane</b><small>Pages 38 to 41</small></div></div>
+                  <div class="d-row d-row--tick"><span class="d-box is-on">✓</span><div><b>3.8 Projectile motion</b><small>Pages 43 to 45</small></div></div>
+                  <div class="d-row d-row--tick"><span class="d-box">&nbsp;</span><div><b>3.9 Uniform circular motion</b><small>Pages 46 to 47</small></div></div>
+                  <div class="d-row d-row--tick"><span class="d-box">&nbsp;</span><div><b>Exercises</b><small>Pages 49 to 52</small></div></div>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYER 2: five ways to study one chapter, two screens -->
+  <section class="section g2" id="create" aria-labelledby="create-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <p class="t-label">Layer 2</p>
+          <h2 id="create-h">One chapter, five ways to study it. <span class="muted">Explanations and videos sit on the page being read.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Reads the chapter with help on the page</h3>
+            <p>The Smart Textbook shows the NCERT chapter with videos, figures and Clarify My Doubt.</p>
+            <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:32px">
+              <div class="d-card d-page">
+                <p class="d-page__h">3.8 Projectile motion</p>
+                <p>An object in flight after being thrown is a projectile. Its horizontal velocity stays the same; gravity changes only the vertical one.</p>
+                <div class="d-page__ask"><b>Clarify My Doubt</b><span>Why is the path a parabola?</span></div>
+              </div>
+            </div></div></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>BYT shortens a chapter for revision</h3>
+            <p>Build Your Textbook cuts a chapter to 40%, 50% or 70% of its length.</p>
+            <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:32px">
+              <div class="d-card">
+                <div class="d-card__row"><h4>Motion in a Plane</h4><span class="d-chip">BYT ready</span></div>
+                <div class="d-lvl"><span>40%</span><div class="d-bar"><i style="--v:40%"></i></div><small>14 pages</small></div>
+                <div class="d-lvl"><span>50%</span><div class="d-bar"><i style="--v:50%"></i></div><small>13 pages</small></div>
+                <div class="d-lvl"><span>70%</span><div class="d-bar"><i style="--v:70%"></i></div><small>10 pages</small></div>
+              </div>
+            </div></div></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <h3>Practises the important questions first</h3>
+          <p>The Notebook ranks each chapter's question bank in five levels.</p>
+          <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(20px, 50% - 160px);--ay:calc(100% - 300px);--ay-sm:24px">
+            <div class="d-card">
+              <div class="d-card__row"><h4>Level 1 · 19 questions</h4></div>
+              <div class="d-note__line"><i>5</i><span>Derive the horizontal range</span></div>
+              <div class="d-note__line"><i>5</i><span>Show the path is a parabola</span></div>
+              <div class="d-note__line"><i>3</i><span>A ball rolls off an 80 m roof</span></div>
+              <div class="d-note__line"><i>3</i><span>Two angles, the same range</span></div>
+              <div class="d-note__line"><i>2</i><span>When is |P + Q| = |P − Q|?</span></div>
+              <div class="d-note__line"><i>1</i><span>Velocity at the highest point</span></div>
+            </div>
+          </div></div></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>The Workbook solves each exercise</h3>
+          <p>Each exercise comes with its answer and a video solution.</p>
+          <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(20px, 50% - 160px);--ay:calc(100% - 300px);--ay-sm:24px">
+            <div class="d-card">
+              <div class="d-card__row"><h4>Exercise 3.10</h4><span class="d-chip">Solved</span></div>
+              <div class="d-note__line"><i>✓</i><span>Answer checked</span></div>
+              <div class="d-note__line"><i>▶</i><span>Video solution, 6 min</span></div>
+              <div class="d-note__line"><i>✓</i><span>Exercise 3.11 · Solved</span></div>
+              <div class="d-note__line"><i>✓</i><span>Exercise 3.12 · Solved</span></div>
+              <div class="d-note__line"><i class="warn">↻</i><span>Exercise 3.13 · Try again</span></div>
+              <div class="d-note__line"><i>·</i><span>Exercise 3.14 · Not tried</span></div>
+            </div>
+          </div></div></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Learning aids keep notes on the page</h3>
+          <p>Hex anchors, bookmarks, notes and links stay where they were made.</p>
+          <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(20px, 50% - 160px);--ay:calc(100% - 300px);--ay-sm:24px">
+            <div class="d-card">
+              <div class="d-card__row"><h4>Page 44</h4></div>
+              <div class="d-note__line"><i>1</i><span>Hex anchor: range formula</span></div>
+              <div class="d-note__line"><i>★</i><span>Bookmark: worked example 3.7</span></div>
+              <div class="d-note__line"><i>↗</i><span>Link: class video on projectiles</span></div>
+              <div class="d-note__line"><i>✎</i><span>Note: g acts only downwards</span></div>
+              <div class="d-note__line"><i>2</i><span>Hex anchor: time of flight</span></div>
+              <div class="d-note__line"><i>★</i><span>Bookmark: figure 3.14</span></div>
+            </div>
+          </div></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYER 3: the app frame, Subject Status beside the open chapter -->
+  <section class="section" id="manage" aria-labelledby="manage-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4"><p class="t-label">Layer 3</p><h2 id="manage-h">Every chapter as a goal in hours</h2></div>
+        <p class="span-6 start-7">Smartbook counts the hours left before each exam, gives every chapter its share and tracks how sure the student is of it, then plans today.</p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Subject Status: chapters with hours and confidence, beside today's plan for Motion in a Plane">
+        <div class="app__pane app__pane--list">
+          <div class="d-main">
+            <div class="d-main__head"><b class="d-h">Subject Status</b><span class="d-tag">412 hours left</span></div>
+            <div class="d-rows">
+              <div class="d-row d-row--s"><div><b>Units and Measurement</b><small>27 of 27 hours</small></div><span class="d-conf" style="--v:90%"><i></i></span><span class="d-chip">Done</span></div>
+              <div class="d-row d-row--s"><div><b>Motion in a Straight Line</b><small>24 of 27 hours</small></div><span class="d-conf" style="--v:75%"><i></i></span><span class="d-chip d-chip--low">Revising</span></div>
+              <div class="d-row d-row--s"><div><b>Motion in a Plane</b><small>11 of 27 hours</small></div><span class="d-conf" style="--v:40%"><i></i></span><span class="d-chip d-chip--low">Studying</span></div>
+              <div class="d-row d-row--s"><div><b>Laws of Motion</b><small>0 of 27 hours</small></div><span class="d-conf" style="--v:0%"><i></i></span><span class="d-chip d-chip--out">Not started</span></div>
+              <div class="d-row d-row--s"><div><b>Work, Energy and Power</b><small>0 of 27 hours</small></div><span class="d-conf" style="--v:0%"><i></i></span><span class="d-chip d-chip--out">Not started</span></div>
+              <div class="d-row d-row--s"><div><b>Rotational Motion</b><small>0 of 27 hours</small></div><span class="d-conf" style="--v:0%"><i></i></span><span class="d-chip d-chip--out">Not started</span></div>
+              <div class="d-row d-row--s"><div><b>Gravitation</b><small>0 of 27 hours</small></div><span class="d-conf" style="--v:0%"><i></i></span><span class="d-chip d-chip--out">Not started</span></div>
+              <div class="d-row d-row--s"><div><b>Properties of Solids</b><small>0 of 27 hours</small></div><span class="d-conf" style="--v:0%"><i></i></span><span class="d-chip d-chip--out">Not started</span></div>
+              <div class="d-row d-row--s"><div><b>Properties of Fluids</b><small>0 of 27 hours</small></div><span class="d-conf" style="--v:0%"><i></i></span><span class="d-chip d-chip--out">Not started</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="d-main">
+            <div class="d-main__head"><b class="d-h">Today · Motion in a Plane</b><span class="d-btn">Start session</span></div>
+            <div class="d-plan">
+              <div class="d-plan__row"><b>Smart Textbook</b><span>3.8 Projectile motion, pages 43 to 45</span><em>60 min</em></div>
+              <div class="d-plan__row"><b>Notebook</b><span>Level 1 questions on projectiles</span><em>40 min</em></div>
+              <div class="d-plan__row"><b>Workbook</b><span>Exercises 3.10 to 3.13</span><em>20 min</em></div>
+              <div class="d-plan__row"><b>BYT</b><span>Revise 3.2 to 3.6 at 40%</span><em>20 min</em></div>
+            </div>
+            <div class="d-goal">
+              <div class="d-card__row"><b class="d-h">Chapter goal</b><span>11 of 27 hours</span></div>
+              <div class="d-bar"><i style="--v:41%"></i></div>
+              <p>Confidence 40%. Two more sessions this week keep the chapter on track for the half-yearly exam.</p>
+            </div>
+            <div class="d-goal">
+              <div class="d-card__row"><b class="d-h">Physics</b><span>113 of 378 hours</span></div>
+              <div class="d-bar"><i style="--v:30%"></i></div>
+              <p>14 chapters at 27 hours each.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Start with one chapter this week</h2><p class="t-lead">Upload a chapter, set the exam date and see the hours. The Starter plan is free.</p></div>
+        <a class="btn btn--primary" href="https://app.learningspaze.in/sigin-up">Start free<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Smartbook</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img class="nav__img" src="/home/logo.png" alt="" width="40" height="28">Learning Spaze</a>
+          <p class="footer__lede">Smartbook, the study workspace for CBSE Class 11.</p>
+        </div>
+        <div class="span-2 start-7 footer__col"><h3>Product</h3><ul><li><a href="#scattered">Problems</a></li><li><a href="#layers">How it works</a></li><li><a href="/pricing">Pricing</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Company</h3><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="/policy">Policy</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Learning Spaze</span>
+        <span>Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/home/assets/system.js"></script>
+<script type="module" src="/home/assets/motion/motion.js"></script>
+<script type="module" src="/home/assets/layout/layout.js"></script>
+<script type="module" src="/home/assets/diagrams/mount.js"></script>
+</body>
+</html>

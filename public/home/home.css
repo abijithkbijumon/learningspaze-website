@@ -165,6 +165,7 @@ h2 { font-size: clamp(2.4rem, 4.2vw, 3.9rem); line-height: 1.04; }
 .hx__stage { position: relative; margin-top: clamp(40px, 6vh, 64px); border-radius: 28px; padding: clamp(28px, 5vw, 72px) clamp(16px, 6vw, 96px) 0; overflow: hidden; height: clamp(360px, 46vw, 600px);
   background: radial-gradient(70% 90% at 20% 0%, #1b8a8f 0%, transparent 60%), radial-gradient(60% 80% at 90% 100%, #0b3b44 0%, transparent 70%), linear-gradient(160deg, #0d6a72, #04313a); }
 .hx__stage::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffffff22 1px, transparent 1px); background-size: 22px 22px; mask: linear-gradient(#000, transparent 80%); }
+.hx__shot { display: block; width: 100%; height: auto; background: #fff; }
 .hx__win { position: relative; max-width: 1040px; margin: 0 auto; box-shadow: 0 40px 80px -20px #001a1f99, 0 0 0 1px #ffffff22; }
 .hx__note { position: absolute; left: clamp(12px, 4vw, 56px); bottom: 40px; width: 300px; box-shadow: 0 24px 48px -12px #001a1f80; animation: hx-float 6s ease-in-out infinite; }
 @keyframes hx-float { 50% { transform: translateY(-10px); } }

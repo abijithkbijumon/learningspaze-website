@@ -9,7 +9,6 @@
     radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
     var(--ground-bg); }
 .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
-.hero__proof { font-size: var(--t-small); color: var(--muted); }
 .ly-piece--main .d-row { grid-template-columns: 36px minmax(0, 1fr) 48px 104px; }
 .ly-piece--main .d-main { padding-right: var(--ly-cut-room); }
 @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
@@ -156,18 +155,13 @@ h2 { font-size: clamp(2.4rem, 4.2vw, 3.9rem); line-height: 1.04; }
 .hx { padding-top: clamp(56px, 8vh, 96px); min-height: auto; display: block; background:
   radial-gradient(60% 50% at 50% 0%, color-mix(in oklab, #7fe0d6 28%, transparent), transparent 70%), var(--bg); }
 .hx__text { text-align: center; display: grid; justify-items: center; gap: var(--s-5); }
-.hx__kicker { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border-radius: 99px; background: #fff; border: 1px solid #dbe5e3; font: 500 14px/1 var(--font-text); color: var(--ink); }
-.hx__dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 4px #16a34a22; }
 .hx h1 { font-size: clamp(3.2rem, 7.4vw, 6.6rem); line-height: .98; letter-spacing: -0.015em; max-width: 14ch; margin: 0; }
 .hx .hero__lead { max-width: 56ch; margin: 0; }
 .hx .btn-row { justify-content: center; }
-.hx .hero__proof { margin: 0; font-size: 14px; }
 .hx__stage { position: relative; margin-top: clamp(40px, 6vh, 64px); border-radius: 28px; padding: clamp(28px, 5vw, 72px) clamp(16px, 6vw, 96px) 0; overflow: hidden; height: clamp(360px, 46vw, 600px);
   background: radial-gradient(70% 90% at 20% 0%, #1b8a8f 0%, transparent 60%), radial-gradient(60% 80% at 90% 100%, #0b3b44 0%, transparent 70%), linear-gradient(160deg, #0d6a72, #04313a); }
 .hx__stage::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffffff22 1px, transparent 1px); background-size: 22px 22px; mask: linear-gradient(#000, transparent 80%); }
-.hx__shot { display: block; width: 100%; height: auto; background: #fff; }
 .hx__win { position: relative; max-width: 1040px; margin: 0 auto; box-shadow: 0 40px 80px -20px #001a1f99, 0 0 0 1px #ffffff22; }
-.hx__note { position: absolute; left: clamp(12px, 4vw, 56px); bottom: 40px; width: 300px; box-shadow: 0 24px 48px -12px #001a1f80; animation: hx-float 6s ease-in-out infinite; }
 @keyframes hx-float { 50% { transform: translateY(-10px); } }
 
 /* fan */
@@ -232,27 +226,22 @@ h2 { font-size: clamp(2.4rem, 4.2vw, 3.9rem); line-height: 1.04; }
   .fan { justify-content: flex-start; overflow-x: auto; gap: 14px; padding: 16px 4px 24px; scroll-snap-type: x mandatory; }
   .fan__card { margin: 0; transform: none; scroll-snap-align: center; }
   .fan__card:hover { transform: translateY(-6px); }
-  .hx__note { display: none; }
-  .hx__stage { height: 420px; }
   .cloud { min-height: 480px; margin-top: var(--s-6); }
 }
 @media (max-width: 520px) {
   .cloud__ic img { width: 52px; height: 52px; padding: 11px; }
   .cloud__core { width: 200px; }
-  .hx__win .d-side { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .hx__note, .cloud__ic, .cloud__lines line { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cloud__ic, .cloud__lines line { animation: none; } }
 
 /* rebuild fixes */
 .nav__logo { font-family: var(--font-text); font-weight: 500; letter-spacing: -0.01em; font-size: 21px; }
 main > .hero.hx { height: auto; min-height: 0; padding-bottom: var(--s-8); }
 .hx > .wrap { height: auto; display: block; }
 .hx__text { max-width: 980px; margin-inline: auto; }
-.hx__kicker { justify-self: center; width: auto; }
 .hx h1 { max-width: none; text-align: center; }
-.hx .hero__lead, .hx .hero__proof { text-align: center; }
+.hx .hero__lead { text-align: center; }
 :root .card--book > .panel:not([data-fx]) { background-color: color-mix(in oklab, var(--book) 7%, #f4f7f6); background-image: radial-gradient(80% 80% at 50% 0%, color-mix(in oklab, var(--book) 20%, #fff), transparent 75%); }
-.hx__kicker { width: fit-content; margin-inline: auto; }
 .hx .hero__lead { margin-inline: auto; }
 .section-head--c { margin-inline: auto; max-width: 900px; justify-content: center; }
 .section-head--c h2, .section-head--c .t-lead { text-align: center; margin-inline: auto; }

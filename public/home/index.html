@@ -155,13 +155,13 @@
           <span class="fan__ask">Clarify My Doubt · Why a parabola?</span>
           <span class="scan__beam" aria-hidden="true"></span>
         </article>
-        <article class="fan__card" style="--book:#d97706;--r:-3deg;--y:4px">
-          <span class="fan__tag">BYT</span>
-          <p class="fan__h">Motion in a Plane</p>
-          <div class="fan__lvl"><span>40%</span><i style="--v:40%"></i><small>14 pp</small></div>
-          <div class="fan__lvl"><span>50%</span><i style="--v:50%"></i><small>13 pp</small></div>
-          <div class="fan__lvl"><span>70%</span><i style="--v:70%"></i><small>10 pp</small></div>
-          <p class="fan__p">Build Your Textbook keeps what the exam needs.</p>
+        <article class="fan__card byt" style="--book:#d97706;--r:-3deg;--y:4px">
+          <span class="fan__tag">BYT · Build Your Textbook</span>
+          <div class="byt__clip" role="img" aria-label="One textbook paragraph on projectile motion, shortened by 40% for the Concise Textbook, 50% for the Digest and 70% for the Handbook">
+            <p class="fan__h">Textbook page</p>
+            <div class="byt__page"><p>A projectile is any object that is in flight after being thrown or projected. Its motion has two parts that happen together at the same time: horizontal motion, with constant velocity, and vertical motion, with constant acceleration g. Its path is always a parabola.</p></div>
+            <div class="byt__lvls"><span>−40%</span><span>−50%</span><span>−70%</span></div>
+          </div>
         </article>
         <article class="fan__card" style="--book:#16a34a;--r:3deg;--y:4px">
           <span class="fan__tag">Notebook</span>
@@ -372,6 +372,7 @@
 <script type="module" src="/home/assets/diagrams/mount.js"></script>
 <script type="module" src="/home/hero-clip.js"></script>
 <script type="module" src="/home/steps-clip.js"></script>
+<script type="module" src="/home/byt-card.js"></script>
 <script>
 (()=>{const els=document.querySelectorAll('[data-count]');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,end=+el.dataset.count,t0=performance.now(),d=1400;

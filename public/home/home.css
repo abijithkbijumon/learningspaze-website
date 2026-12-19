@@ -45,13 +45,6 @@
 .tbl__total th, .tbl__total td { font-weight: 500; border-bottom: 0; }
 #hours h3 { font-size: var(--t-card, 20px); }
 
-/* the three layers */
-.layers { margin-top: var(--s-7); }
-.layer { display: grid; gap: var(--s-4); align-content: start; min-height: 320px; text-decoration: none; color: inherit; }
-.layer h3 { font-size: 28px; line-height: 1.15; }
-.layer__solves { align-self: end; margin-top: auto; font-size: 14px; color: var(--muted); }
-.layer__solves::before { content: "Solves: "; }
-
 /* layer 1 */
 .ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); counter-reset: t; }
 .ticks li { counter-increment: t; display: flex; gap: var(--s-4); align-items: center; font-size: 18px; }
@@ -115,9 +108,6 @@
 .chain__step .ic { margin-bottom: var(--s-2); }
 .tables { margin-top: var(--s-6); }
 .tbl th, .tbl td { padding: 11px 12px 11px 0; }
-.layer { min-height: 400px; }
-.layer__icons { display: flex; gap: var(--s-3); margin-bottom: var(--s-4); }
-.layer__icons .ic { padding: 8px; box-sizing: content-box; border-radius: 12px; background: var(--p-inv-ink); }
 .d-lvl small { color: #50555b; }
 .close__word { line-height: 1.12; padding-bottom: .06em; }
 @media (max-width: 639px) {
@@ -133,9 +123,6 @@
 .hours-frame .d-win { width: 100%; }
 .d-row--hrs { grid-template-columns: minmax(0, 1fr) 96px; padding: 12px 2px; }
 .chain__step { padding: var(--s-5) var(--s-6); }
-@media (max-width: 639px) {
-  .layer { min-height: 440px; }
-}
 .tbl th, .tbl td { padding-block: 9px; }
 .hero__kicker { margin-bottom: var(--s-4); }
 
@@ -217,9 +204,6 @@ h2 { font-size: clamp(2.4rem, 4.2vw, 3.9rem); line-height: 1.04; }
 .card--book .d-bar i { background: var(--book); }
 
 @media (max-width: 899px) {
-  .fan { justify-content: flex-start; overflow-x: auto; gap: 14px; padding: 16px 4px 24px; scroll-snap-type: x mandatory; }
-  .fan__card { margin: 0; transform: none; scroll-snap-align: center; }
-  .fan__card:hover { transform: translateY(-6px); }
   .cloud { min-height: 480px; margin-top: var(--s-6); }
 }
 @media (max-width: 520px) {
@@ -259,3 +243,10 @@ main > .hero.hx { height: auto; min-height: 0; padding-bottom: var(--s-8); }
   .closing__cta { min-height: min-content; }
 }
 #year .wrap > .t-label { margin-bottom: var(--s-4); }
+
+/* the four book cards need about 1020px side by side: below that they are a row to swipe */
+@media (max-width: 1023px) {
+  .fan { justify-content: flex-start; overflow-x: auto; gap: 14px; padding: 16px 4px 24px; scroll-snap-type: x mandatory; }
+  .fan__card { margin: 0; transform: none; scroll-snap-align: center; }
+  .fan__card:hover { transform: translateY(-6px); }
+}

@@ -158,9 +158,6 @@ h2 { font-size: clamp(2.4rem, 4.2vw, 3.9rem); line-height: 1.04; }
 .fan__p { font-size: 13px; line-height: 1.45; color: #3d5357; margin: 0; }
 .fan__fig { color: var(--book); width: 100%; height: auto; }
 .fan__ask { margin-top: auto; font-size: 12px; padding: 8px 10px; border-radius: 10px; background: color-mix(in oklab, var(--book) 10%, #fff); color: #10292d; }
-.fan__lvl { display: grid; grid-template-columns: 38px 1fr 44px; align-items: center; gap: 8px; font-size: 12px; color: #3d5357; }
-.fan__lvl i { height: 8px; border-radius: 9px; background: linear-gradient(90deg, var(--book) var(--v), #edf2f1 var(--v)); }
-.fan__lvl small { text-align: right; }
 .fan__big { font: 400 54px/1 var(--font-display); color: var(--book); margin: 4px 0 6px; }
 .fan__big small { font: 500 14px var(--font-text); color: #3d5357; }
 .fan__q { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 13px; color: #10292d; }
@@ -277,3 +274,13 @@ main > .hero.hx { height: auto; min-height: 0; padding-bottom: var(--s-8); }
 @keyframes scan-ask { 0%, 42% { opacity: 0; transform: translateY(8px); } 48%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
 @keyframes scan-busy { 0%, 3% { opacity: 0; } 6%, 44% { opacity: 1; } 47%, 100% { opacity: 0; } }
 @keyframes scan-done { 0%, 46% { opacity: 0; } 49%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
+
+/* the BYT card: one paragraph, shortened three times (byt-card.js) */
+.byt__clip { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.byt__page { box-sizing: border-box; flex: none; padding: 7px 10px; border-radius: 10px; background: color-mix(in oklab, var(--book) 9%, #fff); overflow: hidden; transition: height .6s cubic-bezier(.2, .8, .2, 1); }
+.byt__page p { position: relative; margin: 0; font: 400 12px/1.33 var(--font-text); color: #10292d; text-wrap: wrap; }
+.byt__page span { display: inline-block; transition: opacity .45s; } .byt__page span[hidden] { display: none; }
+.byt__page .is-out { opacity: .25; text-decoration: line-through; color: #b45309; }
+.byt__lvls { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.byt__lvls span { padding: 4px 0; border-radius: 8px; text-align: center; font-size: 12px; font-weight: 500; color: #8a4b00; background: color-mix(in oklab, var(--book) 12%, #fff); transition: background .3s, color .3s; }
+.byt__lvls .is-on { background: #b45309; color: #fff; }

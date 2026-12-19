@@ -11,7 +11,6 @@ import { SIGNUP_URL } from "@/components/ui/Container";
 
 const links = [
   { href: "/about", label: "About" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/policy", label: "Policy" },
   { href: "/contact", label: "Contact" },
 ];

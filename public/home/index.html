@@ -42,6 +42,7 @@
 <link rel="stylesheet" href="/home/assets/diagrams/diagram.css">
 <link rel="stylesheet" href="/home/app-ui.css">
 <link rel="stylesheet" href="/home/home.css">
+<link rel="stylesheet" href="/home/hero-clip.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="/home/assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -77,23 +78,62 @@
   <!-- HERO: centred serif headline, the app window large on a deep teal stage below -->
   <section class="hero hx" data-enter aria-labelledby="hero-h">
     <div class="wrap hx__text">
-      <p class="hx__kicker"><span class="hx__dot"></span>Study workspace for CBSE Class 11</p>
-      <h1 id="hero-h">Study content, <em>simplified.</em><br>Every hour, <em>planned.</em></h1>
+      <h1 id="hero-h">All your study material <em>in one app.</em></h1>
       <p class="hero__lead">Smartbook by Learning Spaze keeps a student's textbooks, notes, videos and question banks in one place, and turns every chapter into a goal in hours.</p>
       <div class="btn-row"><a class="btn btn--primary" href="https://app.learningspaze.in/sigin-up">Start free<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/pricing">See the plans</a></div>
-      <p class="hero__proof">NCERT 2026-27 · Physics, Chemistry, Maths, Biology · about 1,000 study hours a year</p>
     </div>
     <div class="wrap">
-      <div class="hx__stage" role="img" aria-label="Smartbook's Subject Status for Chemistry: exam completion, each chapter with its hours and progress, and the goal for a chapter">
-        <div class="hx__win d-win" aria-hidden="true">
-          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Smartbook · Subject Status</span></div>
-          <picture><source media="(max-width: 600px)" srcset="/home/assets/app/subject-status-m.webp" type="image/webp"><source srcset="/home/assets/app/subject-status.webp" type="image/webp"><img class="hx__shot" src="/home/assets/app/subject-status.jpg" width="2310" height="1200" alt="" fetchpriority="high"></picture>
+      <div class="hx__stage">
+        <div class="hx__win d-win hc" role="img" aria-label="A normal Physics textbook page turns into Smart TB. The student selects a sentence, clears the doubt in Clarify My Doubt and returns to the page. The important terms are then selected and gathered together, the Notebook replaces the textbook, and the terms become its questions.">
+          <div class="d-win__bar" aria-hidden="true"><span class="d-win__dots"><i></i><i></i><i></i></span><span class="hc__bartitle">Motion in a Straight Line</span>
+            <span class="hc__steps"><span>Smart TB</span><span>Clarify My Doubt</span><span>Important terms</span><span class="is-now">Notebook</span></span></div>
+          <div class="hc__body" aria-hidden="true">
+            <div class="hc__tools"><span>Class TB</span><span>Smart TB</span></div>
+            <div class="hc__page hc__class" data-at="0" data-out="3">
+              <div class="hc__run"><span>14</span><span>PHYSICS</span></div>
+              <div class="hc__cols">
+                <h3>2.2 INSTANTANEOUS VELOCITY AND SPEED</h3>
+                <p>The average velocity tells us how fast an object has been moving over a given time interval but does not tell us how fast it moves at different instants of time during that interval.</p>
+                <p>For this, we define instantaneous velocity. It is the limit of the average velocity as the time interval Δt becomes infinitesimally small.</p>
+                <p class="hc__ceq">v = lim<sub>Δt→0</sub> Δx/Δt = dx/dt</p>
+                <figure class="hc__fig"><svg viewBox="0 0 220 104" aria-hidden="true"><path d="M22 6v84h192" fill="none" stroke="#555" stroke-width="1.2"/><path d="M22 89C90 87 140 66 196 10" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M92 92L190 30" stroke="#d9480f" stroke-width="1.4" stroke-dasharray="4 3"/><circle cx="141" cy="61" r="3.4" fill="#d9480f"/><text x="8" y="14">x</text><text x="206" y="102">t</text></svg><figcaption>Fig. 2.1 Velocity from a position-time graph</figcaption></figure>
+                <p>Here dx/dt is the rate of change of position with respect to time, at that instant.</p>
+              </div>
+            </div>
+            <div class="hc__page hc__smart"><div class="hc__flow">
+              <h3><i>2.2</i>Instantaneous velocity and speed</h3>
+              <p><span class="hc__sel" data-at="3.3" data-out="11.3">The average velocity tells us how fast an object has been moving over a given time interval</span> but does not tell us how fast it moves at different instants of time during that interval.</p>
+              <p class="hc__def">For this, we define <span class="hc__kw" data-at="12.5">instantaneous velocity</span>. It is the limit of the <span class="hc__kw" data-at="13.5">average velocity</span> as the time interval Δt becomes infinitesimally small.</p>
+              <div class="hc__eq">v = lim<sub>Δt→0</sub> Δx/Δt = dx/dt</div>
+              <p>Here dx/dt is the <span class="hc__kw" data-at="14.5">rate of change of position</span> with respect to time, at that instant.</p>
+              <figure class="hc__fig"><svg viewBox="0 0 220 104" aria-hidden="true"><path d="M22 6v84h192" fill="none" stroke="#555" stroke-width="1.2"/><path d="M22 89C90 87 140 66 196 10" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M92 92L190 30" stroke="#d9480f" stroke-width="1.4" stroke-dasharray="4 3"/><circle cx="141" cy="61" r="3.4" fill="#d9480f"/><text x="8" y="14">x</text><text x="206" y="102">t</text></svg><figcaption>Fig. 2.1 Velocity from a position-time graph</figcaption></figure>
+            </div></div>
+            <div class="hc__wipe" data-at="1.7" data-out="2.6"></div>
+            <div class="hc__ask" data-at="4.1" data-out="5.4">Clarify My Doubt</div>
+            <div class="hc__panel hc__clar" data-at="5.4" data-out="11.3">
+              <div class="hc__head">Clarify My Doubt<b class="hc__x">×</b></div>
+              <div class="hc__room">
+                <div class="hc__threads"><span>2.1 Introduction</span><span class="is-now">2.2 Instantaneous velocity</span><span>2.3 Acceleration</span><span>2.4 Kinematic equations</span></div>
+                <div class="hc__in">
+                  <div class="hc__quote">The average velocity tells us how fast an object has been moving over a given time interval</div>
+                  <div class="hc__q">Why can’t it tell me the speed at one instant?</div>
+                  <div class="hc__a hc__fade" data-at="8">Average velocity describes a <b>whole interval</b>. An instant has no duration, so we shrink the interval and take the <b>limit as Δt → 0</b>. That limit is the instantaneous velocity.<div class="hc__src">From the textbook: Section 2.2</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="hc__scrim" data-at="15.2" data-out="17.2"></div>
+            <div class="hc__panel hc__nb is-on" data-at="16.5">
+              <div class="hc__head">Notebook <span class="hc__fade" data-at="20">3 questions to practise</span></div>
+              <div class="hc__in">
+                <div class="hc__nbt">Chapter 2: Motion in a Straight Line</div>
+                <div class="hc__card"><div><span class="hc__slot" data-at="18.35">instantaneous velocity</span><span class="hc__fade" data-at="18.5">2 marks</span></div><p class="hc__fade" data-at="18.5">Define instantaneous velocity.</p><div class="hc__write hc__fade" data-at="18.65">Write your answer here…</div><div class="hc__foot hc__fade" data-at="18.65"><b>Solve</b><span>NCERT – Section 2.2</span></div></div>
+                <div class="hc__card"><div><span class="hc__slot" data-at="18.85">average velocity</span><span class="hc__fade" data-at="19">1 mark</span></div><p class="hc__fade" data-at="19">Average velocity is the displacement divided by the ______.</p><div class="hc__write hc__fade" data-at="19.15">Write your answer here…</div><div class="hc__foot hc__fade" data-at="19.15"><b>Solve</b><span>NCERT – Section 2.2</span></div></div>
+                <div class="hc__card"><div><span class="hc__slot" data-at="19.35">rate of change of position</span><span class="hc__fade" data-at="19.5">1 mark</span></div><p class="hc__fade" data-at="19.5">What does dx/dt represent for a moving object?</p><div class="hc__write hc__fade" data-at="19.65">Write your answer here…</div><div class="hc__foot hc__fade" data-at="19.65"><b>Solve</b><span>NCERT – Section 2.2</span></div></div>
+              </div>
+            </div>
+            <div class="hc__cur"><svg viewBox="0 0 20 20"><path d="M4.5 2.8v13.4c0 .5.6.7.9.4l3.2-3.1 2.2 4.9c.1.3.5.4.8.3l1.6-.7c.3-.1.4-.5.3-.8l-2.2-4.8 4.4-.3c.5 0 .7-.6.3-.9L5.4 2.4c-.4-.3-.9 0-.9.4Z" fill="#111" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+          </div>
         </div>
-        <div class="hx__note d-card" aria-hidden="true" data-ly-steps="700">
-          <div class="d-card__row"><h4>Some Basic Concepts of Chemistry</h4><span class="d-chip" data-step data-step-at="4">Completed</span></div>
-          <div class="d-note__line" data-step><i>✓</i><span>Goal: <b>20 hours</b> for the chapter</span></div>
-          <div class="d-note__line" data-step><i>✓</i><span><b>17.8 hours</b> done, 89%</span></div>
-          <div class="d-note__line" data-step><i class="warn">→</i><span>Next: <b>Structure of Atom</b>, 28 hours</span></div>
       </div>
     </div>
   </section>
@@ -439,6 +479,7 @@
 <script type="module" src="/home/assets/motion/motion.js"></script>
 <script type="module" src="/home/assets/layout/layout.js"></script>
 <script type="module" src="/home/assets/diagrams/mount.js"></script>
+<script type="module" src="/home/hero-clip.js"></script>
 <script>
 (()=>{const els=document.querySelectorAll('[data-count]');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,end=+el.dataset.count,t0=performance.now(),d=1400;

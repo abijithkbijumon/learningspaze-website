@@ -251,3 +251,20 @@ main > .hero.hx { height: auto; min-height: 0; padding-bottom: var(--s-8); }
 .fan__card--mid { z-index: 3; }
 .fan__card:hover { z-index: 6; }
 .fan__card { margin: 0 6px; }
+
+/* a section is at least its screens tall and grows with its content: on a short screen (a 14 inch
+   laptop) the kit's fixed heights laid the last rows over the next section */
+@media (min-width: 640px) {
+  main > .section, footer.closing { height: auto; min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
+  main > .section > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+  main > .section > .wrap > *, .group > * { flex-shrink: 0; }
+  main > .section.g2 { min-height: 0; }
+  main > .section.g2 > .wrap { grid-template-rows: auto auto; row-gap: var(--s-7); }
+  main > .section.g2 > .wrap > * { min-height: min-content; }
+  footer.closing > .wrap { grid-template-rows: minmax(min-content, 1fr) auto; }
+  .closing__cta { min-height: min-content; }
+}
+#upload .ticks { margin-top: var(--s-5); }
+#upload .at-corner { right: 32px; width: auto; max-width: none; }
+#upload .d-win--wide { width: 100%; max-width: 560px; }
+#year .wrap > .t-label { margin-bottom: var(--s-4); }

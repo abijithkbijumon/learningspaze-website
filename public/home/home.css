@@ -250,3 +250,30 @@ main > .hero.hx { height: auto; min-height: 0; padding-bottom: var(--s-8); }
   .fan__card { margin: 0; transform: none; scroll-snap-align: center; }
   .fan__card:hover { transform: translateY(-6px); }
 }
+
+/* the Smart Textbook card: the AI reads the page. One 7s loop: the beam goes down between 5% and 45%,
+   and each part lights up as the beam reaches it. Without motion the page shows as already read. */
+.scan { position: relative; --t: 7s; }
+.scan mark { color: inherit; border-radius: 3px; background: linear-gradient(#ffe27a, #ffe27a) no-repeat 0 0 / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.scan__fig { position: relative; }
+.scan__fig .fan__fig { display: block; height: 46px; }
+.scan__fig::after { content: ""; position: absolute; inset: -5px; border: 2px solid var(--book); border-radius: 8px; background: color-mix(in oklab, var(--book) 8%, transparent); }
+.scan__state { position: absolute; top: 22px; right: 16px; display: grid; justify-items: end; font: 500 12px/1.2 var(--font-text); color: var(--book); }
+.scan__state i { grid-area: 1 / 1; font-style: normal; } .scan__state i:first-child { opacity: 0; }
+.scan__beam { position: absolute; inset: 0; overflow: hidden; border-radius: 16px 16px 18px 18px; pointer-events: none; opacity: 0; }
+.scan__beam::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 70px; border-bottom: 2px solid #22d3ee; background: linear-gradient(transparent, #22d3ee55); box-shadow: 0 2px 14px #22d3eeaa; }
+@media (prefers-reduced-motion: no-preference) {
+  .scan__beam { opacity: 1; }
+  .scan__beam::before { animation: scan-beam var(--t) linear infinite; }
+  .scan mark { animation: scan-mark1 var(--t) ease-out infinite; } .scan mark + mark { animation-name: scan-mark2; }
+  .scan__fig::after { animation: scan-fig var(--t) ease-out infinite; }
+  .scan .fan__ask { animation: scan-ask var(--t) ease-out infinite; }
+  .scan__state i:first-child { animation: scan-busy var(--t) infinite; } .scan__state i:last-child { animation: scan-done var(--t) infinite; }
+}
+@keyframes scan-beam { 0%, 5% { transform: none; opacity: 0; } 8% { opacity: 1; } 45% { transform: translateY(300px); opacity: 1; } 47%, 100% { transform: translateY(375px); opacity: 0; } }
+@keyframes scan-mark1 { 0%, 20% { background-size: 0 100%; } 25%, 95% { background-size: 100% 100%; } 100% { background-size: 0 100%; } }
+@keyframes scan-mark2 { 0%, 24% { background-size: 0 100%; } 30%, 95% { background-size: 100% 100%; } 100% { background-size: 0 100%; } }
+@keyframes scan-fig { 0%, 30% { opacity: 0; transform: scale(1.12); } 35%, 95% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes scan-ask { 0%, 42% { opacity: 0; transform: translateY(8px); } 48%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes scan-busy { 0%, 3% { opacity: 0; } 6%, 44% { opacity: 1; } 47%, 100% { opacity: 0; } }
+@keyframes scan-done { 0%, 46% { opacity: 0; } 49%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }

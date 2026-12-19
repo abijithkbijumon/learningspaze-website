@@ -96,6 +96,11 @@
 /* jumping back to the start: nothing travels */
 .hc.is-cut, .hc.is-cut * { transition: none !important; }
 
+@media (min-width: 768px) and (max-width: 1151px) {
+  .hc__nb .hc__in { grid-template-columns: 1fr; gap: 10px; padding: 14px 20px; }
+  .hc__nb .hc__card { grid-template-rows: none; gap: 6px; padding: 10px 14px; }
+  .hc__card > .hc__write, .hc__card > .hc__foot { display: none; }
+}
 @media (max-width: 1023px) { .hc__steps span:not(.is-now) { display: none; } }
 @media (max-width: 767px) {
   .hx__stage { height: 610px; }

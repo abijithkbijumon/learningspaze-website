@@ -63,8 +63,6 @@
 .d-box.is-on { background: #06525c; border-color: #06525c; }
 
 /* layer 2 */
-#create .group .panel { --p-h: 300px; }
-#create > .wrap > .grid .panel { --p-h: 340px; }
 .d-page { padding: 20px 22px; }
 .d-page p { margin: 0 0 10px; color: #3d4247; font-size: 14px; line-height: 1.55; }
 .d-page .d-page__h { font: 500 17px/1.3 var(--font-text); color: #16181a; }
@@ -120,15 +118,12 @@
 .layer { min-height: 400px; }
 .layer__icons { display: flex; gap: var(--s-3); margin-bottom: var(--s-4); }
 .layer__icons .ic { padding: 8px; box-sizing: content-box; border-radius: 12px; background: var(--p-inv-ink); }
-#create .card p, #manage p { color: var(--ink); }
 .d-lvl small { color: #50555b; }
 .close__word { line-height: 1.12; padding-bottom: .06em; }
 @media (max-width: 639px) {
   #scattered .frame { min-height: 380px; }
   .ly-piece--main .d-row:nth-of-type(n+3) { display: none; }
   .app__pane--open .d-goal:nth-of-type(3), .app__pane--open .d-goal p { display: none; }
-  #create .group .panel { --p-h: 200px; }
-  #create > .wrap > .grid .panel { display: none; }
   .nav__actions > .nav__link { display: none; }
 }
 @media (max-width: 400px) { .nav__name { display: none; } }
@@ -140,7 +135,6 @@
 .chain__step { padding: var(--s-5) var(--s-6); }
 @media (max-width: 639px) {
   .layer { min-height: 440px; }
-  #create .group .panel { --p-h: 240px; }
 }
 .tbl th, .tbl td { padding-block: 9px; }
 .hero__kicker { margin-bottom: var(--s-4); }
@@ -264,7 +258,4 @@ main > .hero.hx { height: auto; min-height: 0; padding-bottom: var(--s-8); }
   footer.closing > .wrap { grid-template-rows: minmax(min-content, 1fr) auto; }
   .closing__cta { min-height: min-content; }
 }
-#upload .ticks { margin-top: var(--s-5); }
-#upload .at-corner { right: 32px; width: auto; max-width: none; }
-#upload .d-win--wide { width: 100%; max-width: 560px; }
 #year .wrap > .t-label { margin-bottom: var(--s-4); }

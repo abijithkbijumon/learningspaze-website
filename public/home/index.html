@@ -163,22 +163,33 @@
             <div class="byt__lvls"><span>−40%</span><span>−50%</span><span>−70%</span></div>
           </div>
         </article>
-        <article class="fan__card" style="--book:#16a34a;--r:3deg;--y:4px">
+        <article class="fan__card ix" data-ix="notebook" data-stage="index" style="--book:#16a34a;--r:3deg;--y:4px">
           <span class="fan__tag">Notebook</span>
-          <p class="fan__h">Level 1 · 19 questions</p>
-          <ol class="fan__q"><li>Derive the horizontal range</li><li>Show the path is a parabola</li><li>A ball rolls off an 80 m roof</li><li>Two angles, the same range</li></ol>
+          <div class="ix__clip" role="img" aria-label="The index of the Maths chapter Sets with its topics highlighted. The Notebook reads the textbook page of each topic and writes a question from it.">
+            <span class="ix__state"></span>
+            <p class="fan__h"></p>
+            <ol class="ix__list"></ol>
+            <div class="ix__page"></div>
+            <ol class="ix__qs"></ol>
+            <span class="fan__ask">Ranked in five levels</span>
+          </div>
         </article>
-        <article class="fan__card" style="--book:#e11d48;--r:9deg;--y:34px">
+        <article class="fan__card ix" data-ix="workbook" data-stage="index" style="--book:#e11d48;--r:9deg;--y:34px">
           <span class="fan__tag">Workbook</span>
-          <p class="fan__h">Exercise 3.10</p>
-          <div class="fan__video"><span>▶</span></div>
-          <p class="fan__p">Answer checked · video solution, 6 min</p>
+          <div class="ix__clip" role="img" aria-label="The same index with its exercises highlighted. The Workbook opens the textbook page of each exercise and takes out its questions.">
+            <span class="ix__state"></span>
+            <p class="fan__h"></p>
+            <ol class="ix__list"></ol>
+            <div class="ix__page"></div>
+            <ol class="ix__qs"></ol>
+            <span class="fan__ask">Answers checked · videos</span>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- PROBLEM 1: scattered material, a fan-in diagram card beside the words -->
+  <!-- PROBLEM 1: scattered material, a pile that covers the textbook page (pile.js) -->
   <section class="section" id="scattered" style="--hm: 2" aria-labelledby="scattered-h">
     <div class="wrap">
       <div class="grid grid--top fill">
@@ -188,10 +199,19 @@
           <p class="t-lead">Textbook, notebook, printed notes, PDFs, photos, voice notes, videos, reels, websites, AI answers and coaching notes each live in a different app.</p>
           <p>When the explanation is not on the page being read, one search turns into ten tabs. We estimate that keeping it all in one place cuts that drift by more than 90%.</p>
         </div>
-        <div class="span-6 start-7 cloud" role="img" aria-label="YouTube, Instagram, PDF notes, WhatsApp, ChatGPT and Google Drive around one Smartbook chapter">
-          <svg class="cloud__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="14" y1="19" x2="50" y2="50"/><line x1="84" y1="13" x2="50" y2="50"/><line x1="10" y1="63" x2="50" y2="50"/><line x1="88" y1="57" x2="50" y2="50"/><line x1="26" y1="91" x2="50" y2="50"/><line x1="72" y1="93" x2="50" y2="50"/></svg>
-          <span class="cloud__ic" style="--x:8%;--y:14%;--d:0.0s"><img src="/home/assets/icons/youtube.svg" alt="" data-icon="youtube"><small>YouTube</small></span><span class="cloud__ic" style="--x:78%;--y:8%;--d:0.7s"><img src="/home/assets/icons/instagram.svg" alt="" data-icon="instagram"><small>Instagram</small></span><span class="cloud__ic" style="--x:4%;--y:58%;--d:1.4s"><img src="/home/assets/icons/pdf.svg" alt="" data-icon="pdf"><small>PDF notes</small></span><span class="cloud__ic" style="--x:82%;--y:52%;--d:2.0999999999999996s"><img src="/home/assets/icons/whatsapp.svg" alt="" data-icon="whatsapp"><small>WhatsApp</small></span><span class="cloud__ic" style="--x:20%;--y:86%;--d:2.8s"><img src="/home/assets/icons/openai.svg" alt="" data-icon="openai"><small>ChatGPT</small></span><span class="cloud__ic" style="--x:66%;--y:88%;--d:3.5s"><img src="/home/assets/icons/google-drive.svg" alt="" data-icon="google-drive"><small>Google Drive</small></span>
-          <div class="cloud__core"><img src="/home/logo.png" alt=""><b>Smartbook</b><span>Motion in a Plane</span><div class="cloud__rows"><i>Textbook page 44</i><i>Video · 8 min</i><i>Your notes · 3</i><i>AI answer, saved</i></div></div>
+        <div class="span-6 start-7 pile" role="img" aria-label="A textbook page with one doubt on it, slowly covered by the ten other places a student looks: a notebook, a website, a video, a PDF, an AI answer, a voice note, a reel, printed notes, coaching notes and a photo">
+          <div class="pile__book"><small>Physics · 3.8</small><b>Projectile motion</b><p>An object in flight after being thrown is a projectile. <mark>Its path is a parabola.</mark></p><em>Why a parabola?</em></div>
+          <div class="pile__it pile__it--note" style="--x:2%;--y:5%;--r:-8deg;--w:150px"><b>My notebook</b><p>R = u² sin 2θ / g</p><p>path = ??</p></div>
+          <div class="pile__it pile__it--site" style="--x:49%;--y:4%;--r:4deg;--w:232px"><span class="pile__bar">why is projectile path a parabola</span><b>About 40 results</b><p>Projectile motion, explained</p><p>Parabola: definition</p></div>
+          <div class="pile__it pile__it--video" style="--x:3%;--y:65%;--r:5deg;--w:196px"><span class="pile__play">▶</span><b><img src="/home/assets/icons/youtube.svg" alt="">Projectile motion, full chapter</b></div>
+          <div class="pile__it pile__it--pdf" style="--x:63%;--y:33%;--r:-5deg;--w:190px"><img src="/home/assets/icons/pdf.svg" alt=""><b>motion_notes_final(2).pdf</b></div>
+          <div class="pile__it pile__it--ai" style="--x:45%;--y:72%;--r:-4deg;--w:212px"><b><img src="/home/assets/icons/openai.svg" alt="">ChatGPT</b><p>Eliminate t from the two equations of motion…</p></div>
+          <div class="pile__it pile__it--voice" style="--x:1%;--y:37%;--r:6deg;--w:186px"><img src="/home/assets/icons/whatsapp.svg" alt=""><i></i><small>2:14</small></div>
+          <div class="pile__it pile__it--reel" style="--x:76%;--y:47%;--r:7deg;--w:118px"><img src="/home/assets/icons/instagram.svg" alt=""><b>Parabola in 30 sec</b></div>
+          <div class="pile__it pile__it--print" style="--x:20%;--y:14%;--r:5deg;--w:164px"><b>Printed notes</b><p>Unit 2. Kinematics</p><p>x = u cos θ · t</p><p>y: see page 14</p></div>
+          <div class="pile__it pile__it--coach" style="--x:47%;--y:53%;--r:3deg;--w:176px"><b><img src="/home/assets/icons/google-drive.svg" alt="">Coaching notes</b><p>Week 6 · Kinematics</p></div>
+          <div class="pile__it pile__it--photo" style="--x:27%;--y:42%;--r:-6deg;--w:168px"><svg viewBox="0 0 150 84" aria-hidden="true"><path d="M14 70H138M14 70V12" stroke="#ffffff88" stroke-width="1.5" fill="none"/><path d="M14 70Q70 -26 126 70" stroke="#fff" stroke-width="2" fill="none"/></svg><b>Photo of the board</b></div>
+          <p class="pile__count"><b>1</b> doubt, <b class="pile__n">11</b> place<span class="pile__s">s</span> to look</p>
         </div>
       </div>
     </div>
@@ -373,6 +393,8 @@
 <script type="module" src="/home/hero-clip.js"></script>
 <script type="module" src="/home/steps-clip.js"></script>
 <script type="module" src="/home/byt-card.js"></script>
+<script type="module" src="/home/index-cards.js"></script>
+<script type="module" src="/home/pile.js"></script>
 <script>
 (()=>{const els=document.querySelectorAll('[data-count]');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,end=+el.dataset.count,t0=performance.now(),d=1400;

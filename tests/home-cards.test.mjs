@@ -1,0 +1,78 @@
+// The home page's Notebook and Workbook cards and the Problem 1 pile, in a real browser.
+import { describe, it as test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname } from 'node:path';
+import { chromium } from 'playwright';
+
+const PUBLIC = new URL('../public', import.meta.url).pathname;
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png' };
+let server, browser, url;
+before(async () => {
+  server = createServer(async (req, res) => {
+    try {
+      const path = new URL(req.url, 'http://x').pathname, body = await readFile(PUBLIC + path);
+      res.writeHead(200, { 'content-type': TYPES[extname(path)] ?? 'application/octet-stream' }).end(body);
+    } catch { res.writeHead(404).end(); }
+  });
+  await new Promise(ok => server.listen(0, '127.0.0.1', ok));
+  url = `http://127.0.0.1:${server.address().port}/home/index.html`;
+  browser = await chromium.launch();
+});
+after(async () => { await browser?.close(); server?.close(); });
+
+async function open(t, options = {}) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, ...options });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  t.after(async () => { await page.close(); assert.deepEqual(errors, []); });
+  await page.goto(url);
+  return page;
+}
+const stage = (page, book, s) => page.waitForSelector(`[data-ix="${book}"][data-stage="${s}"]`, { timeout: 20000 });
+const texts = (page, sel) => page.locator(sel).allTextContents();
+
+// each test has its own page, so they run side by side
+describe('home cards', { concurrency: true }, () => {
+test('both cards open on the same index, then mark topics and exercises', async t => {
+  const page = await open(t);
+  await page.locator('.fan').scrollIntoViewIfNeeded();
+  const nb = await texts(page, '[data-ix=notebook] .ix__row'), wb = await texts(page, '[data-ix=workbook] .ix__row');
+  assert.equal(nb.length, 9);
+  assert.deepEqual(nb, wb);
+  await Promise.all([stage(page, 'notebook', 'picked'), stage(page, 'workbook', 'picked')]);
+  assert.ok((await texts(page, '[data-ix=notebook] .is-hit')).every(r => /^1\.\d/.test(r)));
+  assert.deepEqual((await texts(page, '[data-ix=workbook] .is-hit')).map(r => r.slice(0, 12)), ['Exercise 1.2', 'Exercise 1.3', 'Exercise 1.4']);
+});
+
+test('a page is read before its question appears, and the run ends on three questions', async t => {
+  const page = await open(t);
+  await page.locator('.fan').scrollIntoViewIfNeeded();
+  await stage(page, 'notebook', 'read');
+  assert.equal(await page.locator('[data-ix=notebook] .ix__qs li').count(), 0);
+  assert.match(await page.locator('[data-ix=notebook] .ix__state').textContent(), /^Reading p\. 6$/);
+  await Promise.all(['notebook', 'workbook'].map(b => stage(page, b, 'done')));
+  for (const b of ['notebook', 'workbook']) assert.equal(await page.locator(`[data-ix=${b}] .ix__qs li`).count(), 3);
+});
+
+test('reduced motion: finished lists inside their cards, full pile', async t => {
+  const page = await open(t, { reducedMotion: 'reduce' });
+  for (const b of ['notebook', 'workbook']) {
+    assert.equal(await page.locator(`[data-ix=${b}]`).getAttribute('data-stage'), 'done');
+    assert.equal(await page.locator(`[data-ix=${b}] .ix__qs li`).count(), 3);
+    assert.ok(await page.locator(`[data-ix=${b}]`).evaluate(c => { const f = c.querySelector('.fan__ask'); return c.querySelector('.ix__clip').offsetTop + f.offsetTop + f.offsetHeight <= c.clientHeight - 8; }), `${b} fits`);
+  }
+  assert.equal(await page.locator('.pile__it.is-in').count(), 10);
+  assert.equal(await page.locator('.pile__n').textContent(), '11');
+});
+
+test('the pile starts with only the textbook and grows; a phone has no sideways scroll', async t => {
+  const page = await open(t, { viewport: { width: 390, height: 844 } });
+  assert.equal(await page.locator('.pile__it.is-in').count(), 0);
+  await page.locator('.pile').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelector('.pile__n').textContent === '11', null, { timeout: 20000 });
+  assert.equal(await page.locator('.pile__it.is-in').count(), 10);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+});

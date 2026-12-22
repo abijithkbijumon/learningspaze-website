@@ -165,20 +165,6 @@ h2 { font-size: clamp(2.4rem, 4.2vw, 3.9rem); line-height: 1.04; }
 .fan__video { flex: 1; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, color-mix(in oklab, var(--book) 75%, #000), var(--book)); }
 .fan__video span { width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--book); display: grid; place-items: center; font-size: 16px; }
 
-/* problem 1: icon cloud */
-.cloud { position: relative; min-height: 560px; border-radius: 28px; background: radial-gradient(50% 50% at 50% 50%, #dff3ef, transparent 70%), #f0f5f4; border: 1px solid #e1ebe9; }
-.cloud__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cloud__lines line { stroke: #9cc7c2; stroke-width: .25; stroke-dasharray: 1 1.2; animation: cloud-dash 3s linear infinite; }
-@keyframes cloud-dash { to { stroke-dashoffset: -4.4; } }
-.cloud__ic { position: absolute; left: var(--x); top: var(--y); transform: translate(-0%, -50%); display: grid; justify-items: center; gap: 6px; animation: hx-float 5s ease-in-out var(--d) infinite; }
-.cloud__ic img { width: 64px; height: 64px; padding: 14px; box-sizing: border-box; border-radius: 18px; background: #fff; box-shadow: 0 14px 30px -12px #0a3a4255; }
-.cloud__ic small { font: 500 12px var(--font-text); color: var(--ink); }
-.cloud__core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 236px; padding: 18px; border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -18px #0a3a4266, 0 0 0 8px #ffffff88; display: grid; gap: 6px; }
-.cloud__core img { width: 40px; }
-.cloud__core b { font: 400 26px/1 var(--font-display); color: var(--ink); }
-.cloud__core > span { font-size: 13px; color: #3d5357; }
-.cloud__rows { display: grid; gap: 6px; margin-top: 6px; }
-.cloud__rows i { font-style: normal; font-size: 12px; padding: 7px 10px; border-radius: 9px; background: #f2f7f6; color: #10292d; }
 
 /* problem 2: dark hours */
 .hours-dark { --bg: #04262b; background: radial-gradient(60% 50% at 85% 10%, #0f6b6e88, transparent 70%), radial-gradient(50% 40% at 0% 100%, #0b4a5288, transparent 70%), #04262b; color: #e8f3f1; }
@@ -200,14 +186,6 @@ h2 { font-size: clamp(2.4rem, 4.2vw, 3.9rem); line-height: 1.04; }
 .card--book .d-chip, .card--book .d-note__line i { color: var(--book); background: color-mix(in oklab, var(--book) 12%, #fff); }
 .card--book .d-bar i { background: var(--book); }
 
-@media (max-width: 899px) {
-  .cloud { min-height: 480px; margin-top: var(--s-6); }
-}
-@media (max-width: 520px) {
-  .cloud__ic img { width: 52px; height: 52px; padding: 11px; }
-  .cloud__core { width: 200px; }
-}
-@media (prefers-reduced-motion: reduce) { .cloud__ic, .cloud__lines line { animation: none; } }
 
 /* rebuild fixes */
 .nav__logo { font-family: var(--font-text); font-weight: 500; letter-spacing: -0.01em; font-size: 21px; }
@@ -284,3 +262,59 @@ main > .hero.hx { height: auto; min-height: 0; padding-bottom: var(--s-8); }
 .byt__lvls { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .byt__lvls span { padding: 4px 0; border-radius: 8px; text-align: center; font-size: 12px; font-weight: 500; color: #8a4b00; background: color-mix(in oklab, var(--book) 12%, #fff); transition: background .3s, color .3s; }
 .byt__lvls .is-on { background: #b45309; color: #fff; }
+
+/* the Notebook and Workbook cards: index -> marked rows -> textbook page -> questions (index-cards.js) */
+.ix__clip { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; gap: 8px; }
+.ix__state { position: absolute; top: -31px; right: 0; font: 500 12px/1.2 var(--font-text); color: var(--book); }
+.ix .fan__h { font-size: 14px; line-height: 20px; white-space: nowrap; }
+.ix ol { list-style: none; margin: 0; padding: 0; }
+.ix__list { position: absolute; inset: 28px 0 auto; display: grid; gap: 1px; transition: opacity .35s; }
+.ix__row { display: flex; justify-content: space-between; gap: 8px; padding: 2px 6px; font: 400 12px/18px var(--font-text); color: #10292d; border-radius: 5px; transition: opacity .4s, background-size .35s ease-out;
+  background: linear-gradient(color-mix(in oklab, var(--book) 24%, #fff) 0 0) no-repeat 0 0 / 0 100%; }
+.ix__row--ex { font-weight: 600; }
+.ix__row small { font-size: 12px; font-weight: 400; color: #50666a; }
+.ix__row.is-hit { background-size: 100% 100%; }
+.ix[data-stage="picked"] .ix__row:not(.is-hit) { opacity: .15; }
+.ix:is([data-stage="read"], [data-stage="done"]) .ix__list { opacity: 0; visibility: hidden; }
+.ix__page { position: relative; flex: none; box-sizing: border-box; height: 88px; padding: 8px 10px; overflow: hidden; border-radius: 4px 10px 10px 4px; border: 1px solid #dfe7e5; border-left: 3px solid var(--book); background: #fffdf8; transform-origin: 0 50%; }
+.ix__page p { margin: 0; font: 400 12px/1.4 Georgia, serif; color: #2b3b3e; white-space: pre-line; }
+.ix__page mark { color: inherit; background: linear-gradient(#ffe27a, #ffe27a) no-repeat 0 0 / 0 100%; transition: background-size .5s ease-out; }
+.ix__page.is-read mark { background-size: 100% 100%; }
+.ix__beam { position: absolute; inset: auto 0 100%; height: 40px; border-bottom: 2px solid #22d3ee; background: linear-gradient(transparent, #22d3ee55); animation: ix-beam 1s .3s linear both; }
+@keyframes ix-beam { to { transform: translateY(130px); } }
+.ix:is([data-stage="index"], [data-stage="picked"])  .ix__page { visibility: hidden; }
+.ix[data-stage="done"] .ix__page { display: none; }
+.ix:not([data-stage="done"]) .fan__ask { display: none; }
+.ix__qs { display: grid; gap: 5px; }
+.ix__qs li { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; padding: 3px 6px; border-radius: 7px; font: 400 12px/14px var(--font-text); color: #10292d; background: color-mix(in oklab, var(--book) 9%, #fff); }
+.ix__qs small { flex: none; font-size: 12px; font-weight: 600; color: var(--book); }
+.ix[data-stage="done"] .ix__qs { gap: 8px; } .ix[data-stage="done"] .ix__qs li { padding: 8px; }
+
+/* problem 1: one doubt, and ten more places to look, landing on the textbook page (pile.js) */
+.pile { position: relative; height: 560px; overflow: hidden; border-radius: 28px; background: #f0f5f4; border: 1px solid #e1ebe9; font: 400 13px/1.4 var(--font-text); color: #10292d; }
+.pile p, .pile b { margin: 0; } .pile b { font-weight: 600; }
+.pile__book { position: absolute; left: 50%; top: 46%; width: 250px; box-sizing: border-box; padding: 24px; display: grid; gap: 10px; transform: translate(-50%, -50%); background: #fff; border-left: 6px solid #2563eb; border-radius: 4px 12px 12px 4px; box-shadow: 0 24px 50px -22px #0a3a4266; }
+.pile__book small { color: #50666a; font-size: 12px; } .pile__book b { font-size: 18px; } .pile__book p { font-size: 15px; line-height: 1.55; }
+.pile__book mark { color: inherit; background: #ffe27a; }
+.pile__book em { font: italic 400 24px/1.1 var(--font-display); color: #b42318; }
+.pile__it { position: absolute; left: min(var(--x), 100% - var(--w) - 14px); top: var(--y); width: var(--w); box-sizing: border-box; padding: 12px 14px; display: grid; gap: 4px; background: #fff; border-radius: 10px; border: 1px solid #dbe5e3; box-shadow: 0 16px 30px -16px #0a3a4277; transform: rotate(var(--r)); }
+.pile.is-js .pile__it { opacity: 0; transform: translateY(-46px) rotate(calc(var(--r) * -1)) scale(1.12); transition: opacity .25s, transform .5s cubic-bezier(.2, .8, .2, 1); }
+.pile.is-js .pile__it.is-in { opacity: 1; transform: rotate(var(--r)); }
+.pile__it img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+.pile__it b:has(img) { display: flex; align-items: center; gap: 7px; }
+.pile__it--note { padding-left: 26px; border-radius: 3px; background: linear-gradient(90deg, transparent 17px, #f3a6a6 17px 18px, transparent 18px), repeating-linear-gradient(#fffef4 0 21px, #cfe0f2 21px 22px); line-height: 22px; }
+.pile__it--print { border-radius: 2px; min-height: 130px; align-content: start; background: #f8f8f5; }
+.pile__bar { padding: 5px 10px; border-radius: 99px; background: #edf1f0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pile__it--site p { color: #1a56c4; }
+.pile__it--video { padding: 0 0 10px; overflow: hidden; } .pile__it--video b { padding: 6px 10px 0; font-size: 12px; }
+.pile__play { height: 84px; display: grid; place-items: center; color: #fff; font-size: 22px; background: linear-gradient(135deg, #16323a, #3b6470); }
+.pile__it--pdf { grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 10px; } .pile__it--pdf img { width: 28px; height: 28px; } .pile__it--pdf b { font-size: 12px; overflow-wrap: anywhere; }
+.pile__it--voice { grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; background: #dcf8c6; border-color: #c3e6a8; }
+.pile__it--voice i { height: 18px; background: repeating-linear-gradient(90deg, #4d7c4a 0 2px, transparent 2px 5px); clip-path: polygon(0 40%, 12% 10%, 25% 35%, 38% 0, 52% 30%, 66% 5%, 80% 38%, 100% 25%, 100% 75%, 80% 62%, 66% 95%, 52% 70%, 38% 100%, 25% 65%, 12% 90%, 0 60%); }
+.pile__it--voice small { font-size: 12px; }
+.pile__it--reel { height: 178px; align-content: space-between; color: #fff; border: 4px solid #16181a; border-radius: 16px; background: linear-gradient(200deg, #f08a4b, #c2367d 55%, #5b3cc4); } .pile__it--reel img { padding: 4px; border-radius: 7px; background: #fff; }
+.pile__it--coach { background: #fff7d6; border-color: #eadfae; }
+.pile__it--photo { padding: 8px 8px 10px; border-radius: 3px; } .pile__it--photo svg { display: block; background: #24473c; }
+.pile__count { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 9px 18px; border-radius: 99px; white-space: nowrap; font-size: 15px; font-variant-numeric: tabular-nums; background: #06525c; color: #fff; }
+@media (max-width: 1279px) { .pile__it { width: calc(var(--w) * .86); left: min(var(--x), 100% - var(--w) * .86 - 14px); } }
+@media (max-width: 639px) { .pile { height: 480px; margin-top: var(--s-6); } .pile__it { width: calc(var(--w) * .74); left: min(var(--x), 100% - var(--w) * .74 - 14px); padding: 9px 10px; font-size: 12px; } .pile__it--note { padding-left: 24px; } .pile__it--video { padding: 0 0 8px; } .pile__play { height: 58px; } .pile__it--reel { height: 140px; } .pile__book { width: 220px; padding: 18px; } }

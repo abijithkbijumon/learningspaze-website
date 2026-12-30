@@ -76,15 +76,14 @@ test('reduced motion: finished lists inside their cards, full pile', async t => 
     assert.ok(await page.locator(`[data-ix=${b}]`).evaluate(c => { const f = c.querySelector('.fan__ask'); return c.querySelector('.ix__clip').offsetTop + f.offsetTop + f.offsetHeight <= c.clientHeight - 8; }), `${b} fits`);
   }
   assert.equal(await page.locator('.pile__it.is-in').count(), 10);
-  assert.equal(await page.locator('.pile__n').textContent(), '11');
+  assert.doesNotMatch(await page.locator('.pile').innerText(), /doubt|places? to look/);
 });
 
 test('the pile starts with only the textbook and grows; a phone has no sideways scroll', async t => {
   const page = await open(t, { viewport: { width: 390, height: 844 } });
   assert.equal(await page.locator('.pile__it.is-in').count(), 0);
   await page.locator('.pile').scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => document.querySelector('.pile__n').textContent === '11', null, { timeout: 20000 });
-  assert.equal(await page.locator('.pile__it.is-in').count(), 10);
+  await page.waitForFunction(() => document.querySelectorAll('.pile__it.is-in').length === 10, null, { timeout: 20000 });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
 });

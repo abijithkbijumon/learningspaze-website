@@ -7,7 +7,7 @@ import { extname } from 'node:path';
 import { chromium } from 'playwright';
 
 const PUBLIC = new URL('../public', import.meta.url).pathname;
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 let server, browser, url;
 before(async () => {
   server = createServer(async (req, res) => {
@@ -68,17 +68,17 @@ describe('three-step clip', { concurrency: true }, () => {
     assert.equal(sum(await hours('.sc__lp small')), 95);
     const week = await hours('.sc__key b');
     assert.equal(sum(week), 168);
-    await seek(page, 24.8);
+    await seek(page, 28.8);
     const plan = await seen(page);
     assert.match(plan, new RegExp(`Total hours left ${week[0] * 4}\\.0h`));       // 28 days = 4 weeks
     assert.match(plan, new RegExp(`\\+${week[0] * 4 - 95}\\.0h Surplus`));
-    await seek(page, 31);
+    await seek(page, 35);
     assert.match(await seen(page), /39 % 1 of 4 Completed ✓ 36\.9 of 95 hours done/);   // 18 h + 70% of 27 h
   });
 
   test('the cursor points at the control it clicks', async t => {
     const page = await open(t);
-    for (const [s, sel] of [[3.8, '.sc__act'], [6.8, '.sc__copy'], [8.5, '.sc__keep'], [12, '.sc__idx .sc__bk:nth-of-type(1)'], [18, '.sc__idx .sc__bk:nth-of-type(4)'], [26.7, '.sc__grab']]) {
+    for (const [s, sel] of [[3.8, '.sc__act'], [6.8, '.sc__copy'], [8.5, '.sc__keep'], [12, '.sc__idx .sc__bk:nth-of-type(1)'], [21, '.sc__idx .sc__bk:nth-of-type(4)'], [30.7, '.sc__grab']]) {
       await seek(page, s);
       assert.ok(await page.evaluate(sel => {
         const c = document.querySelector('.sc__cur').getBoundingClientRect(), b = document.querySelector(sel).getBoundingClientRect();
@@ -89,19 +89,36 @@ describe('three-step clip', { concurrency: true }, () => {
 
   for (const [w, h] of [[1440, 900], [1280, 720], [1152, 800], [820, 1100], [390, 844], [360, 740]]) test(`nothing is cut off at ${w}px`, async t => {
     const page = await open(t, w, h);
-    for (const s of [4.6, 6.5, 8, 10.4, 20, 24.8, 31]) {
+    for (const s of [4.6, 6.5, 8, 10.4, 11.5, 28.8, 35]) {
       await seek(page, s);
       assert.deepEqual(await page.evaluate(() => {
         const view = document.querySelector('.sc__view.is-on'), out = [], name = e => `${e.className || e.tagName}: ${e.textContent.trim().slice(0, 30)}`;
-        for (const e of view.querySelectorAll('.sc__box, .sc__panel, .sc__row, .sc__date, .sc__book, .sc__stat, .sc__week, .sc__focus > div, .sc__strip'))
+        for (const e of view.querySelectorAll('.sc__box, .sc__panel, .sc__row, .sc__date, .sc__stat, .sc__week, .sc__focus > div, .sc__strip'))
           if (e.offsetWidth && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)) out.push(name(e));
-        // the PDF page is meant to run out of the drop box
+        // the PDF page is meant to run out of the drop box, a book's picture past the window's bottom
         const v = view.getBoundingClientRect();
-        for (const e of view.querySelectorAll('*')) { const b = e.getBoundingClientRect(); if (b.width && !e.closest('.sc__sheet') && (b.right > v.right + 1 || b.bottom > v.bottom + 1)) out.push('outside ' + name(e)); }
+        for (const e of view.querySelectorAll('*')) { const b = e.getBoundingClientRect(); if (b.width && !e.closest('.sc__sheet, .sc__books') && (b.right > v.right + 1 || b.bottom > v.bottom + 1)) out.push('outside ' + name(e)); }
         return out;
       }), [], `second ${s}`);
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  });
+
+  for (const width of [1440, 1152, 820, 390, 360]) test(`each book opens as the app's own screen at ${width}px`, async t => {
+    const page = await open(t, width);
+    for (const [i, s, name] of [[0, 14, 'tb'], [1, 17, 'byt'], [2, 20, 'nb'], [3, 24, 'wb']]) {
+      await seek(page, s);
+      await page.waitForFunction(i => { const g = document.querySelectorAll('.sc__book img')[i]; return g.complete && g.naturalWidth; }, i, { timeout: 5000 });
+      const at = await page.evaluate(i => {
+        const box = document.querySelector('.sc__books').getBoundingClientRect(), all = [...document.querySelectorAll('.sc__book')], b = all[i], img = b.querySelector('img'), r = img.getBoundingClientRect();
+        return { src: img.currentSrc.split('/').pop(), top: all.findLastIndex(e => getComputedStyle(e).opacity === '1') === i, sharp: img.naturalWidth / r.width,
+          fills: r.height / box.height, wide: Math.abs(r.width - document.querySelector('.sc__body').clientWidth) < 1, open: [...document.querySelectorAll('.sc__idx .sc__bk')].map(e => e.classList.contains('is-on')) };
+      }, i);
+      assert.equal(at.src, `book-${name}${width < 768 ? '-m' : ''}.webp`);
+      assert.ok(at.top && at.wide && at.sharp >= 1.9 && at.fills > (i < 2 ? .7 : .95), JSON.stringify(at));   // on top, edge to edge, sharp on a 2x screen; under a book's page there is only more white page
+      assert.equal(await page.evaluate(() => new Set([...document.querySelectorAll('.sc__idx .sc__bk')].map(e => e.offsetTop)).size), 1);   // the four buttons in one row
+      assert.deepEqual(at.open, [0, 1, 2, 3].map(k => k === i));
+    }
   });
 
   test('it plays by itself, and a step jumps to its screen', async t => {

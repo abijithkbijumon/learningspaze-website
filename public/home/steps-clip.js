@@ -2,8 +2,8 @@
 // has .is-on while the clock is between them. The steps beside the window follow the clock, and a click
 // on one jumps to it. Under reduced motion nothing plays: a step shows its finished picture.
 const root = document.querySelector('.sc');
-const END = 32;
-const STEPS = [{ from: 0, still: 10.4 }, { from: 10.8, still: 20 }, { from: 20.8, still: 31 }];
+const END = 36;
+const STEPS = [{ from: 0, still: 10.4 }, { from: 10.8, still: 14 }, { from: 24.8, still: 35 }];
 const body = root.querySelector('.sc__body'), cur = root.querySelector('.sc__cur');
 const parts = [...root.querySelectorAll('[data-at]')].map(el => ({ el, a: +el.dataset.at, b: +(el.dataset.out || Infinity) }));
 const nums = [...root.querySelectorAll('[data-num]')].map(el => { const [a, b, t0] = el.dataset.num.split(',').map(Number); return { el, a, b, t0, d: b % 1 ? 1 : 0 }; });
@@ -12,9 +12,9 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // cursor: when it sets off, where to, when it clicks
 const PATH = [[.7, '.sc__drop'], [2.9, '.sc__act', 3.9], [5.9, '.sc__copy', 6.9], [7.6, '.sc__keep', 8.6],
-  [11.2, '.sc__idx .sc__bk:nth-of-type(1)', 12.1], [13.2, '.sc__idx .sc__bk:nth-of-type(2)', 14.1], [15.2, '.sc__idx .sc__bk:nth-of-type(3)', 16.1], [17.2, '.sc__idx .sc__bk:nth-of-type(4)', 18.1],
-  [25.8, '.sc__grab', 26.8], [27, '.sc__grab ~ u']];
-const SHOW = [[.3, 4.6], [5.8, 9.4], [11.1, 18.9], [25.7, 28.8]];
+  [11.2, '.sc__idx .sc__bk:nth-of-type(1)', 12.1], [14.2, '.sc__idx .sc__bk:nth-of-type(2)', 15.1], [17.2, '.sc__idx .sc__bk:nth-of-type(3)', 18.1], [20.2, '.sc__idx .sc__bk:nth-of-type(4)', 21.1],
+  [29.8, '.sc__grab', 30.8], [31, '.sc__grab ~ u']];
+const SHOW = [[.3, 4.6], [5.8, 9.4], [11.1, 21.9], [29.7, 32.8]];
 
 let t = 0, leg = -1, clicked = -1;
 function draw() {

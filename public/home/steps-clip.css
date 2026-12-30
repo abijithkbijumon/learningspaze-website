@@ -76,22 +76,14 @@
 
 /* step 2: the chapter's row in the index opens its four books */
 .sc__row > .sc__sl { flex: 0 0 90px; } .sc__idx small { min-width: 34px; font-size: 13px; font-weight: 600; color: #b91c1c; }
-.sc__idx { flex: none; border-left: 5px solid #b91c1c; padding: 10px 14px; gap: 8px; } .sc__idx > span:first-child { font-size: 16px; font-weight: 600; }
+.sc__view.sc__view--books { padding: 0; gap: 0; }
+.sc__idx.sc__idx { flex: none; padding: 9px 20px; gap: 8px; border: 0; border-left: 5px solid #b91c1c; border-bottom: 1px solid var(--line); border-radius: 0; } .sc__idx > span:first-child { font-size: 16px; font-weight: 600; }
 .sc__bk { flex: none; padding: 6px 10px; border: 1px solid var(--bk); border-radius: 7px; background: color-mix(in oklab, var(--bk) 10%, #fff); color: var(--bk); font-size: 13px; font-weight: 600; transition: background .25s, color .25s; }
 .sc__bk.is-on { background: var(--bk); color: #fff; }
-.sc__books { flex: 1; min-height: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 14px; }
-.sc__book { min-width: 0; min-height: 0; display: flex; flex-direction: column; border: 1px solid color-mix(in oklab, var(--bk) 45%, #fff); border-radius: 11px; background: #fff; overflow: hidden; opacity: 0; transform: translate(var(--fx), var(--fy)) scale(.15); transition: opacity .25s, transform .65s var(--e); }
-.sc__book.is-on { opacity: 1; transform: none; }
-.sc__book h5 { margin: 0; flex: none; display: flex; justify-content: space-between; gap: 8px; padding: 7px 13px; background: var(--bk); color: #fff; font: 600 14px/1.4 var(--font-text); } .sc__book h5 span { font-weight: 400; }
-.sc__book > div { flex: 1; min-height: 0; padding: 11px 13px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; }
-.sc__book p { margin: 0; font: 400 14px/1.45 Georgia, "Noto Serif", serif; color: #24262b; }
-.sc__eq { padding: 6px; border-radius: 7px; background: #f1eafe; text-align: center; font: italic 17px/1.3 Georgia, serif; }
-.sc__sec { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; color: #6b21a8; white-space: nowrap; } .sc__sec b { padding: 1px 7px; border-radius: 5px; background: #7e22ce; color: #fff; } .sc__sec u { text-underline-offset: 4px; }
-.sc__yt { margin-left: auto; padding: 2px 8px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid #dc2626; border-radius: 99px; font-size: 12px; font-weight: 500; color: var(--deep); white-space: nowrap; } .sc__yt i { width: 16px; height: 11px; border-radius: 3px; background: #dc2626; } .sc__yt i::after { content: ""; display: block; width: 5px; height: 6px; margin: 2.5px auto 0; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.sc__tk { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 500; color: #3d475c; } .sc__tk > :not(.sc__yt)::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -2px; border: 1.5px solid #7b879d; border-radius: 3px; } .sc__tk > .is-t::before { background: var(--bk); border-color: var(--bk); }
-.sc__solve { display: flex; gap: 8px; } .sc__solve .sc__write { flex: 1; min-width: 0; } .sc__solve > span { align-self: center; padding: 6px 13px; border: 1px solid var(--navy); border-radius: 7px; font-size: 13px; font-weight: 600; color: var(--navy); }
-.sc__lvls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .sc__lvls span { padding: 5px 2px; border: 1px solid #1d1d9f55; border-radius: 7px; text-align: center; font-size: 13px; line-height: 1.3; color: #1d1d9f; } .sc__lvls .is-pick { background: #1d1d9f; color: #fff; }
-.sc__write { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 8px 11px; border: 1px solid #cfd5e2; border-radius: 7px; font-size: 13px; color: #5d6268; }
+/* each book is a picture of the app's own screen and covers the one before */
+.sc__books { position: relative; flex: 1; min-height: 0; overflow: hidden; } .sc__books > p { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; font-size: 16px; color: #4a5468; }
+.sc__book { position: absolute; inset: 0; background: var(--pg); opacity: 0; transform: translateY(28px); transition: opacity .3s, transform .5s var(--e); }
+.sc__book.is-on { opacity: 1; transform: none; } .sc__book img { display: block; width: 100%; height: auto; }
 
 /* step 3: the study plan, then Subject Status */
 .sc__stats { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
@@ -130,7 +122,6 @@
 /* a narrow window: laptops with the steps beside it, tablets */
 @container (max-width: 720px) {
   .sc__ports .sc__row { gap: 8px; font-size: 13px; } .sc__row > .sc__lp { flex-basis: 74px; } .sc__row > .sc__end { flex-basis: 98px; }
-  .sc__sec .sc__yt { display: none; } .sc__book h5 { white-space: nowrap; }
   .sc__list .sc__row { font-size: 13px; gap: 9px; } .sc__row > .sc__track { flex-basis: 19%; }
   .sc__stat b { font-size: 17px; }
 }
@@ -162,10 +153,8 @@
   .sc__lp .sc__sl { display: inline-block; width: 84px; margin: 0 12px 0 7px; vertical-align: 2px; } .sc__lp small { display: inline; }
   .sc__lp .sc__sl { display: inline-block; width: 60px; margin: 0 10px 0 7px; vertical-align: 2px; } .sc__lp small { display: inline; } .sc__minis { gap: 3px; } .sc__minis i { padding: 2px 4px; }
   .sc__ports .sc__row:last-child { display: none; }
-  .sc__idx { flex-wrap: wrap; } .sc__idx > span:first-child { flex: 1 1 50%; } .sc__idx > .sc__sl { flex: 0 0 60px; } .sc__bk { flex: 1; text-align: center; }
-  .sc__books { grid-template: repeat(4, auto) / 1fr; gap: 8px; align-content: start; }
-  .sc__book > div { padding: 8px 11px; gap: 6px; } .sc__book h5 { padding: 4px 11px; } .sc__opt { display: none !important; }
-  .sc__write { padding: 5px 9px; } .sc__tk { gap: 9px; }
+  .sc__idx.sc__idx { flex-wrap: wrap; padding: 8px 12px; } .sc__idx > span:first-child { flex: 1 1 60%; } .sc__idx > .sc__sl { flex: 0 0 60px; } .sc__bk { flex: 1; text-align: center; }
+  .sc__opt { display: none !important; }
   .sc__stats { grid-template-columns: 1fr 1fr; gap: 8px; } .sc__stat { padding: 7px 10px; } .sc__stat b { font-size: 17px; }
   .sc__week { grid-template: auto auto auto / 1fr 1fr; padding: 12px; gap: 12px; } .sc__key { gap: 6px; } .sc__key div { padding: 6px 8px; gap: 6px; font-size: 13px; } .sc__need { grid-column: 1 / -1; }
   .sc__strip { gap: 6px; } .sc__days { padding: 3px 8px; font-size: 12px; } .sc__days b { font-size: 14px; } .sc__chips { gap: 4px; } .sc__chips > span { padding: 3px 5px; font-size: 12px; }
@@ -175,6 +164,6 @@
 }
 /* the smallest phones */
 @container (max-width: 335px) {
-  .sc__sec, .sc__days { display: none; }
+  .sc__days { display: none; }
   .sc__week { gap: 12px 8px; } .sc__key div { white-space: nowrap; padding-inline: 6px; gap: 5px; }
 }

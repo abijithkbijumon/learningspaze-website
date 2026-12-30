@@ -316,6 +316,5 @@ main > .hero.hx { height: auto; min-height: 0; padding-bottom: var(--s-8); }
 .pile__it--reel { height: 178px; align-content: space-between; color: #fff; border: 4px solid #16181a; border-radius: 16px; background: linear-gradient(200deg, #f08a4b, #c2367d 55%, #5b3cc4); } .pile__it--reel img { padding: 4px; border-radius: 7px; background: #fff; }
 .pile__it--coach { background: #fff7d6; border-color: #eadfae; }
 .pile__it--photo { padding: 8px 8px 10px; border-radius: 3px; } .pile__it--photo svg { display: block; background: #24473c; }
-.pile__count { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 9px 18px; border-radius: 99px; white-space: nowrap; font-size: 15px; font-variant-numeric: tabular-nums; background: #06525c; color: #fff; }
 @media (max-width: 1279px) { .pile__it { width: calc(var(--w) * .86); left: min(var(--x), 100% - var(--w) * .86 - 14px); } }
 @media (max-width: 639px) { .pile { height: 480px; margin-top: var(--s-6); } .pile__it { width: calc(var(--w) * .74); left: min(var(--x), 100% - var(--w) * .74 - 14px); padding: 9px 10px; font-size: 12px; } .pile__it--note { padding-left: 24px; } .pile__it--video { padding: 0 0 8px; } .pile__play { height: 58px; } .pile__it--reel { height: 140px; } .pile__book { width: 220px; padding: 18px; } }

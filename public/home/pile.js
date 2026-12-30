@@ -1,14 +1,12 @@
 // Problem 1: one doubt on a textbook page. Each place the student looks lands on top of the page,
 // until ten of them hide it. Runs only on screen; under reduced motion the pile is already complete.
 const root = document.querySelector('.pile');
-const items = [...root.querySelectorAll('.pile__it')], count = root.querySelector('.pile__n');
+const items = [...root.querySelectorAll('.pile__it')];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let n = 0, timer = 0;
 function set(k) {
   n = k;
   items.forEach((it, i) => it.classList.toggle('is-in', i < k));
-  count.textContent = k + 1;                 // the textbook is the first place
-  root.querySelector('.pile__s').hidden = k === 0;
 }
 function next() {
   set(n === items.length ? 0 : n + 1);

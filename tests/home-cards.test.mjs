@@ -41,9 +41,21 @@ test('both cards open on the same index, then mark topics and exercises', async 
   const nb = await texts(page, '[data-ix=notebook] .ix__row'), wb = await texts(page, '[data-ix=workbook] .ix__row');
   assert.equal(nb.length, 9);
   assert.deepEqual(nb, wb);
+  assert.ok(await page.locator('.ix__row').evaluateAll(rows => rows.every(r => r.offsetWidth <= r.closest('.ix__clip').clientWidth && r.scrollWidth <= r.clientWidth)), 'index rows stay inside the card');
   await Promise.all([stage(page, 'notebook', 'picked'), stage(page, 'workbook', 'picked')]);
-  assert.ok((await texts(page, '[data-ix=notebook] .is-hit')).every(r => /^1\.\d/.test(r)));
-  assert.deepEqual((await texts(page, '[data-ix=workbook] .is-hit')).map(r => r.slice(0, 12)), ['Exercise 1.2', 'Exercise 1.3', 'Exercise 1.4']);
+  assert.ok((await texts(page, '[data-ix=notebook] .is-hit')).every(r => /^3\.\d/.test(r)));
+  assert.deepEqual((await texts(page, '[data-ix=workbook] .is-hit')), ['Exercises46']);
+});
+
+test('all four cards show the same chapter', async t => {
+  const page = await open(t);
+  await page.locator('.fan').scrollIntoViewIfNeeded();
+  const topic = (await page.locator('.scan .fan__h').textContent()).toLowerCase();
+  assert.match(await page.locator('.byt__page').textContent(), /projectile/i);
+  for (const b of ['notebook', 'workbook']) {
+    assert.equal(await page.locator(`[data-ix=${b}] .fan__h`).textContent(), 'Physics · 3 Motion in a Plane');
+    assert.ok((await texts(page, `[data-ix=${b}] .ix__row span`)).some(r => r.toLowerCase() === topic), `${b} index has ${topic}`);
+  }
 });
 
 test('a page is read before its question appears, and the run ends on three questions', async t => {
@@ -51,7 +63,7 @@ test('a page is read before its question appears, and the run ends on three ques
   await page.locator('.fan').scrollIntoViewIfNeeded();
   await stage(page, 'notebook', 'read');
   assert.equal(await page.locator('[data-ix=notebook] .ix__qs li').count(), 0);
-  assert.match(await page.locator('[data-ix=notebook] .ix__state').textContent(), /^Reading p\. 6$/);
+  assert.match(await page.locator('[data-ix=notebook] .ix__state').textContent(), /^Reading p\. 38$/);
   await Promise.all(['notebook', 'workbook'].map(b => stage(page, b, 'done')));
   for (const b of ['notebook', 'workbook']) assert.equal(await page.locator(`[data-ix=${b}] .ix__qs li`).count(), 3);
 });

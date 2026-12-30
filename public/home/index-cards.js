@@ -1,31 +1,33 @@
-// The Notebook and Workbook cards. Both open on the same index of the Class 11 Maths chapter Sets.
+// The Notebook and Workbook cards. Both open on the index of the Class 11 Physics chapter Motion in a
+// Plane, the chapter that the Smart Textbook and BYT cards show.
 // The Notebook marks the topics, the Workbook marks the exercises. Then each one opens those textbook
 // pages in turn: a beam reads the page, one line lights up, and that line moves down and becomes a
 // question that keeps its page number. Runs only on screen; under reduced motion the card stays on
 // its finished list.
-// The index, the page text and the page numbers are from the NCERT book (kemh101, reprint 2026-27).
+// The index, the page text and the page numbers are from the NCERT book (keph103, reprint 2026-27).
 const INDEX = [
-  ['1.3', 'The Empty Set', 5], ['1.4', 'Finite and Infinite Sets', 6], ['1.5', 'Equal Sets', 7],
-  ['', 'Exercise 1.2', 8], ['1.6', 'Subsets', 9], ['', 'Exercise 1.3', 12],
-  ['1.8', 'Venn Diagrams', 13], ['1.9', 'Operations on Sets', 13], ['', 'Exercise 1.4', 17],
+  ['3.4', 'Addition and Subtraction of Vectors', 29], ['3.5', 'Resolution of Vectors', 31],
+  ['3.6', 'Vector Addition – Analytical Method', 33], ['3.7', 'Motion in a Plane', 34],
+  ['3.8', 'Motion in a Plane with Constant Acceleration', 37], ['3.9', 'Projectile Motion', 38],
+  ['3.10', 'Uniform Circular Motion', 40], ['', 'Summary', 43], ['', 'Exercises', 46],
 ];
 const BOOKS = {
   notebook: {
     pick: row => row[0], finding: 'Finding topics', done: 'Questions from the topics',
     // the Notebook writes a new question from a line of the text
     reads: [
-      { row: 0, page: 6, text: ['', 'A set which does not contain any element is called the empty set', ' or the null set or the void set.'], q: 'Is {x ∈ N : 1 < x < 2} an empty set?' },
-      { row: 1, page: 6, text: ['', 'A set which is empty or consists of a definite number of elements is called finite', ' otherwise, the set is called infinite.'], q: 'Is {x : x² = 16} finite or infinite?' },
-      { row: 4, page: 9, text: ['A set A is said to be a subset of a set B if ', 'every element of A is also an element of B.', ''], q: 'Show that every set is a subset of itself.' },
+      { row: 5, page: 38, text: ['', 'An object that is in flight after being thrown or projected is called a projectile.', ' Such a projectile might be a football'], q: 'What is a projectile? Give two examples.' },
+      { row: 5, page: 39, text: ['This is the equation of a parabola, i.e. ', 'the path of the projectile is a parabola', ' (Fig. 3.17).'], q: 'Show that the path of a projectile is a parabola.' },
+      { row: 6, page: 40, text: ['', 'When an object follows a circular path at a constant speed', ', the motion of the object is called uniform circular motion.'], q: 'Why does a body in uniform circular motion accelerate?' },
     ],
   },
   workbook: {
-    pick: row => !row[0], finding: 'Finding exercises', done: 'Questions from the exercises',
+    pick: row => row[1] === 'Exercises', finding: 'Finding exercises', done: 'Questions from the exercises',
     // the Workbook takes the question as the book prints it
     reads: [
-      { row: 3, page: 8, text: ['1. Which of the following are examples of the null set\n', '2. Which of the following sets are finite or infinite', ''], q: 'Which of the following sets are finite or infinite' },
-      { row: 5, page: 13, text: ['', '5. Write the following as intervals :', '\n(i) {x : x ∈ R, −4 < x ≤ 6} (ii) {x : x ∈ R, −12 < x < −10}'], q: 'Write the following as intervals' },
-      { row: 8, page: 18, text: ['', '8. Which of the following pairs of sets are disjoint', '\n(i) {1, 2, 3, 4} and {x : x is a natural number and 4 ≤ x ≤ 6}'], q: 'Which of the following pairs of sets are disjoint' },
+      { row: 8, page: 46, text: ['3.2 ', 'Pick out the two scalar quantities in the following list :', '\nforce, angular momentum, work, current'], q: 'Pick out the two scalar quantities in the following list' },
+      { row: 8, page: 47, text: ['3.8 … following different paths as shown in Fig. 3.19. ', 'What is the magnitude of the displacement vector', ' for each ?'], q: 'What is the magnitude of the displacement vector' },
+      { row: 8, page: 48, text: ['3.18 … What is the y-coordinate of the particle at that time? (b) ', 'What is the speed of the particle at the time ?', ''], q: 'What is the speed of the particle at the time' },
     ],
   },
 };
@@ -67,7 +69,7 @@ function start(card) {
   }
   function index() {
     stage('index');
-    head.textContent = 'Maths · 1 Sets'; state.textContent = 'Index';
+    head.textContent = 'Physics · 3 Motion in a Plane'; state.textContent = 'Index';
     qs.replaceChildren(); page.replaceChildren();
     rows.forEach(r => r.classList.remove('is-hit'));
   }

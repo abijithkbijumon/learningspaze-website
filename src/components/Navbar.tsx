@@ -10,6 +10,7 @@ import Button from "@/components/ui/Button";
 import { SIGNUP_URL } from "@/components/ui/Container";
 
 const links = [
+  { href: "/demo", label: "Demo" },
   { href: "/about", label: "About" },
   { href: "/policy", label: "Policy" },
   { href: "/contact", label: "Contact" },

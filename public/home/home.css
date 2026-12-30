@@ -268,9 +268,10 @@ main > .hero.hx { height: auto; min-height: 0; padding-bottom: var(--s-8); }
 .ix__state { position: absolute; top: -31px; right: 0; font: 500 12px/1.2 var(--font-text); color: var(--book); }
 .ix .fan__h { font-size: 14px; line-height: 20px; white-space: nowrap; }
 .ix ol { list-style: none; margin: 0; padding: 0; }
-.ix__list { position: absolute; inset: 28px 0 auto; display: grid; gap: 1px; transition: opacity .35s; }
+.ix__list { position: absolute; inset: 28px 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; transition: opacity .35s; }
 .ix__row { display: flex; justify-content: space-between; gap: 8px; padding: 2px 6px; font: 400 12px/18px var(--font-text); color: #10292d; border-radius: 5px; transition: opacity .4s, background-size .35s ease-out;
   background: linear-gradient(color-mix(in oklab, var(--book) 24%, #fff) 0 0) no-repeat 0 0 / 0 100%; }
+.ix__row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ix__row--ex { font-weight: 600; }
 .ix__row small { font-size: 12px; font-weight: 400; color: #50666a; }
 .ix__row.is-hit { background-size: 100% 100%; }

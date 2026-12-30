@@ -6,20 +6,20 @@ const END = 32;
 const STEPS = [{ from: 0, still: 10.4 }, { from: 10.8, still: 20 }, { from: 20.8, still: 31 }];
 const body = root.querySelector('.sc__body'), cur = root.querySelector('.sc__cur');
 const parts = [...root.querySelectorAll('[data-at]')].map(el => ({ el, a: +el.dataset.at, b: +(el.dataset.out || Infinity) }));
-const nums = [...root.querySelectorAll('[data-num]')].map(el => { const [a, b, t0] = el.dataset.num.split(',').map(Number); return { el, a, b, t0 }; });
+const nums = [...root.querySelectorAll('[data-num]')].map(el => { const [a, b, t0] = el.dataset.num.split(',').map(Number); return { el, a, b, t0, d: b % 1 ? 1 : 0 }; });
 const steps = [...root.querySelectorAll('.sc__step')];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // cursor: when it sets off, where to, when it clicks
-const PATH = [[.7, '.sc__drop'], [2.9, '.sc__act', 3.9], [5.9, '.sc__copy', 6.9], [7.6, '.sc__field', 8.6],
-  [11.2, '.sc__bk:nth-of-type(1)', 12.1], [13.2, '.sc__bk:nth-of-type(2)', 14.1], [15.2, '.sc__bk:nth-of-type(3)', 16.1], [17.2, '.sc__bk:nth-of-type(4)', 18.1],
+const PATH = [[.7, '.sc__drop'], [2.9, '.sc__act', 3.9], [5.9, '.sc__copy', 6.9], [7.6, '.sc__keep', 8.6],
+  [11.2, '.sc__idx .sc__bk:nth-of-type(1)', 12.1], [13.2, '.sc__idx .sc__bk:nth-of-type(2)', 14.1], [15.2, '.sc__idx .sc__bk:nth-of-type(3)', 16.1], [17.2, '.sc__idx .sc__bk:nth-of-type(4)', 18.1],
   [25.8, '.sc__grab', 26.8], [27, '.sc__grab ~ u']];
 const SHOW = [[.3, 4.6], [5.8, 9.4], [11.1, 18.9], [25.7, 28.8]];
 
 let t = 0, leg = -1, clicked = -1;
 function draw() {
   for (const p of parts) p.el.classList.toggle('is-on', t >= p.a && t < p.b);
-  for (const n of nums) { const k = Math.min(1, Math.max(0, (t - n.t0) / .9)), v = String(Math.round(n.a + (n.b - n.a) * k)); if (n.el.textContent !== v) n.el.textContent = v; }
+  for (const n of nums) { const k = Math.min(1, Math.max(0, (t - n.t0) / .9)), v = (n.a + (n.b - n.a) * k).toFixed(n.d); if (n.el.textContent !== v) n.el.textContent = v; }
   const now = STEPS.findLastIndex(s => t >= s.from);
   steps.forEach((s, i) => {
     if (i === now) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');

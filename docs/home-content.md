@@ -53,11 +53,11 @@ becomes ten tabs. With everything in one place, we estimate that drift drops by 
 
 **H2:** About 1,000 hours for the whole Class 11 year.
 
-**Line:** School starts around 5 July and Class 11 work effectively ends by late February. After
+**Line:** School starts in the 1st week of July and Class 11 work effectively ends by late February. After
 exams, holidays and leave, this is the time a student really has.
 
 **The chain (five figures, left to right):**
-1. 239 days: 5 July to the end of February
+1. 239 days: 1st week of July to the end of February
 2. 1,200 study hours
 3. minus 200 hours for English and Computer Science
 4. 1,000 hours for the core subjects

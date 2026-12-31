@@ -6,11 +6,14 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/pricing", destination: "/", permanent: false }];
   },
-  // The home page is a static page in public/home (built with the taste-skill kit);
+  // The home and demo pages are static pages in public/home (built with the taste-skill kit);
   // the other pages (pricing, about, contact, policy) stay Next.js pages.
   async rewrites() {
     return {
-      beforeFiles: [{ source: "/", destination: "/home/index.html" }],
+      beforeFiles: [
+        { source: "/", destination: "/home/index.html" },
+        { source: "/demo", destination: "/home/demo.html" },
+      ],
       afterFiles: [],
       fallback: [],
     };

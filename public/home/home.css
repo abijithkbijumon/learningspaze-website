@@ -225,6 +225,12 @@ main > .hero.hx { height: auto; min-height: 0; padding-bottom: var(--s-8); }
   .fan__card { margin: 0; transform: none; scroll-snap-align: center; }
   .fan__card:hover { transform: translateY(-6px); }
 }
+/* the cards are drawn at 232 x 300px and zoomed whole, text and animations too, to fill the row */
+@media (max-width: 1023px) { .fan__card { zoom: 1.2; } }
+@media (min-width: 1140px) { .fan__card { zoom: 1.1; } }
+@media (min-width: 1280px) { .fan__card { zoom: 1.2; } }
+@media (min-width: 1360px) { .fan__card { zoom: 1.28; } }
+@media (min-width: 1600px) { .fan__card { zoom: 1.45; } }
 
 /* the Smart Textbook card: the AI reads the page. One 7s loop: the beam goes down between 5% and 45%,
    and each part lights up as the beam reaches it. Without motion the page shows as already read. */

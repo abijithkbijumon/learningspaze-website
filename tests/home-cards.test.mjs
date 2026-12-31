@@ -47,6 +47,22 @@ test('both cards open on the same index, then mark topics and exercises', async 
   assert.deepEqual((await texts(page, '[data-ix=workbook] .is-hit')), ['Exercises46']);
 });
 
+for (const [width, least] of [[1600, 330], [1440, 290], [1280, 270], [1140, 250], [1024, 230], [390, 270]]) test(`the four book cards are at least ${least}px wide at ${width}px, and none is cut off`, async t => {
+  const page = await open(t, { viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+  const cards = await page.locator('.fan__card').evaluateAll(els => els.map(el => {
+    const r = el.getBoundingClientRect();
+    el.style.transition = 'none'; el.style.transform = 'none';
+    const w = el.getBoundingClientRect().width;
+    el.style.transform = '';
+    return { left: r.left, right: r.right, w };
+  }));
+  assert.equal(cards.length, 4);
+  for (const c of cards) assert.ok(c.w >= least, `${c.w}px`);
+  if (width >= 1024) assert.ok(cards[0].left >= 0 && cards[3].right <= width, JSON.stringify(cards));
+  else assert.ok(cards[0].left >= 0 && cards[0].right <= width);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
 test('all four cards show the same chapter', async t => {
   const page = await open(t);
   await page.locator('.fan').scrollIntoViewIfNeeded();

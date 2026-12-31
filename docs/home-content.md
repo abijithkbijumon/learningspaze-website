@@ -60,7 +60,7 @@ exams, holidays and leave, this is the time a student really has.
 1. 239 days: 1st week of July to the end of February
 2. 1,200 study hours
 3. minus 200 hours for English and Computer Science
-4. 1,000 hours for the core subjects
+4. 37 to 56 chapters in the core subjects
 5. 18 to 27 hours per chapter
 
 **Where the 1,200 hours come from (table):**
@@ -72,9 +72,9 @@ exams, holidays and leave, this is the time a student really has.
 | Holidays | 30 | 8 | 240 |
 | **Study days** | **209** | | **1,200** |
 
-**Hours per chapter by stream (table):**
+**Hours per chapter by major (table):**
 
-| Stream | Subjects | Chapters | Hours a chapter |
+| Major | Subjects | Chapters | Hours a chapter |
 |---|---|---|---|
 | Engineering | Physics, Chemistry, Maths (14 + 9 + 14) | 37 | 27 |
 | Medical | Physics, Chemistry, Biology (14 + 9 + 19) | 42 | 24 |

@@ -1,4 +1,4 @@
-// The home page's Notebook and Workbook cards and the Problem 1 pile, in a real browser.
+// The home page's Notebook and Workbook cards and the Problem 1 and 2 pictures, in a real browser.
 import { describe, it as test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
@@ -101,5 +101,41 @@ test('the pile starts with only the textbook and grows; a phone has no sideways 
   await page.locator('.pile').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelectorAll('.pile__it.is-in').length === 10, null, { timeout: 20000 });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
+test('the shelf of the year fills with 14 chapters, and only then says the last ones are rushed', async t => {
+  const page = await open(t);
+  const late = () => page.locator('.shelf__late').evaluate(el => getComputedStyle(el).opacity);
+  assert.equal(await page.locator('.shelf__bk.is-in').count(), 0);
+  assert.equal(await late(), '0');
+  await page.locator('.shelf').scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => document.querySelectorAll('.shelf__bk.is-in').length === 14, null, { timeout: 20000 });
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.shelf__late')).opacity === '1', null, { timeout: 3000 });
+});
+
+for (const width of [1440, 1152, 1024, 820, 640, 390, 360]) test(`the shelf fits at ${width}px: each chapter thinner than the one before, no title cut off`, async t => {
+  const page = await open(t, { viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+  await page.evaluate(() => document.fonts.ready);
+  const { widths, cut, wide } = await page.evaluate(() => {
+    const box = el => el.getBoundingClientRect(), shelf = box(document.querySelector('.shelf'));
+    const inside = (a, b) => a.left >= b.left - 1 && a.right <= b.right + 1 && a.top >= b.top - 1 && a.bottom <= b.bottom + 1;
+    const books = [...document.querySelectorAll('.shelf__bk')];
+    return {
+      widths: books.map(b => box(b).width),
+      cut: [...document.querySelectorAll('.shelf__bk span, .shelf__end span, .shelf__says em, .shelf__months span')]
+        .filter(el => el.offsetWidth && !inside(box(el), el.closest('.shelf__bk, .shelf__end') ? box(el.parentElement) : shelf)).map(el => el.textContent),
+      wide: document.documentElement.scrollWidth > innerWidth,
+    };
+  });
+  assert.equal(widths.length, 14);
+  assert.ok(widths.every((w, i) => w > 2 && (i === 0 || w < widths[i - 1])), String(widths));
+  assert.deepEqual(cut, []);
+  assert.equal(wide, false);
+});
+
+test('the "Problem 1" and "Problem 2" labels are the same large size', async t => {
+  const page = await open(t);
+  const sizes = await page.locator('#scattered .t-label, #year .t-label').evaluateAll(els => els.map(el => [el.textContent, parseFloat(getComputedStyle(el).fontSize)]));
+  assert.deepEqual(sizes, [['Problem 1', 28], ['Problem 2', 28]]);
 });
 });

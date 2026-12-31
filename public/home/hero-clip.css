@@ -1,6 +1,8 @@
 /* The hero clip: Smart TB -> Clarify My Doubt -> key words -> Notebook. hero-clip.js runs the clock
    and puts .is-on on each [data-at] part; without JS or motion the finished picture shows. */
 .hx__stage { height: clamp(480px, 46vw, 620px); }
+/* clear of the rounded corner */
+.hx__stage > .loop-pause.loop-pause { right: clamp(12px, 1.7vw, 24px); bottom: clamp(12px, 1.7vw, 24px); }
 .hx__win.hc { height: 100%; display: flex; flex-direction: column; border-bottom-left-radius: 0; border-bottom-right-radius: 0; text-align: left; }
 .hc { --tb: #7c3aed; --nb: #a62be0; --cl: #1e3a8a; --e: cubic-bezier(.2, .8, .2, 1); }
 .hc .d-win__bar { flex: none; }

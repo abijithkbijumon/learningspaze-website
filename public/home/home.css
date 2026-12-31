@@ -139,7 +139,7 @@ h2 { font-size: clamp(2.4rem, 4.2vw, 3.9rem); line-height: 1.04; }
 .hx h1 { font-size: clamp(3.2rem, 7.4vw, 6.6rem); line-height: .98; letter-spacing: -0.015em; max-width: 14ch; margin: 0; }
 .hx .hero__lead { max-width: 56ch; margin: 0; }
 .hx .btn-row { justify-content: center; }
-.hx__stage { position: relative; margin-top: clamp(40px, 6vh, 64px); border-radius: 28px; padding: clamp(28px, 5vw, 72px) clamp(16px, 6vw, 96px) 0; overflow: hidden; height: clamp(360px, 46vw, 600px);
+.hx__stage { position: relative; margin-top: clamp(40px, 6vh, 64px); border-radius: clamp(36px, 4.5vw, 64px); padding: clamp(28px, 5vw, 72px) clamp(16px, 6vw, 96px) 0; overflow: hidden; height: clamp(360px, 46vw, 600px);
   background: radial-gradient(70% 90% at 20% 0%, #1b8a8f 0%, transparent 60%), radial-gradient(60% 80% at 90% 100%, #0b3b44 0%, transparent 70%), linear-gradient(160deg, #0d6a72, #04313a); }
 .hx__stage::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffffff22 1px, transparent 1px); background-size: 22px 22px; mask: linear-gradient(#000, transparent 80%); }
 .hx__win { position: relative; max-width: 1040px; margin: 0 auto; box-shadow: 0 40px 80px -20px #001a1f99, 0 0 0 1px #ffffff22; }

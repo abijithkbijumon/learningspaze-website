@@ -217,7 +217,9 @@ main > .hero.hx { height: auto; min-height: 0; padding-bottom: var(--s-8); }
   footer.closing > .wrap { grid-template-rows: minmax(min-content, 1fr) auto; }
   .closing__cta { min-height: min-content; }
 }
-#year .wrap > .t-label { margin-bottom: var(--s-4); }
+/* "Problem 1" and "Problem 2" */
+:is(#scattered, #year) .t-label { font-size: clamp(22px, 2vw, 28px); font-weight: 600; line-height: 1.2; }
+#year .t-label { margin-bottom: var(--s-6); }
 
 /* the four book cards need about 1020px side by side: below that they are a row to swipe */
 @media (max-width: 1023px) {
@@ -324,3 +326,20 @@ main > .hero.hx { height: auto; min-height: 0; padding-bottom: var(--s-8); }
 .pile__it--photo { padding: 8px 8px 10px; border-radius: 3px; } .pile__it--photo svg { display: block; background: #24473c; }
 @media (max-width: 1279px) { .pile__it { width: calc(var(--w) * .86); left: min(var(--x), 100% - var(--w) * .86 - 14px); } }
 @media (max-width: 639px) { .pile { height: 480px; margin-top: var(--s-6); } .pile__it { width: calc(var(--w) * .74); left: min(var(--x), 100% - var(--w) * .74 - 14px); padding: 9px 10px; font-size: 12px; } .pile__it--note { padding-left: 24px; } .pile__it--video { padding: 0 0 8px; } .pile__play { height: 58px; } .pile__it--reel { height: 140px; } .pile__book { width: 220px; padding: 18px; } }
+
+/* problem 2: the year is a shelf, a chapter's thickness is the time it takes (pile.js) */
+.shelf { height: 560px; box-sizing: border-box; padding: 32px 32px 24px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; border-radius: 28px; background: #f0f5f4; border: 1px solid #e1ebe9; color: #10292d; font: 500 13px/1.3 var(--font-text); }
+.shelf__says { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 24px; }
+.shelf__says em { white-space: nowrap; font: italic 400 25px/1.1 var(--font-display); color: #0b6b70; transition: opacity .4s; }
+.shelf__says .shelf__late { color: #b42318; text-align: right; }
+.shelf__row { display: flex; align-items: flex-end; gap: 6px; min-height: 0; border-bottom: 12px solid #cbb193; border-radius: 0 0 4px 4px; }
+.shelf__bks { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0; list-style: none; display: flex; align-items: flex-end; gap: 2px; }
+.shelf__bk { flex: var(--w) 1 0; min-width: 0; height: var(--h); box-sizing: border-box; display: grid; place-items: center; overflow: hidden; color: #fff; border-radius: 4px 4px 0 0; background: linear-gradient(90deg, #ffffff2e, transparent 22% 78%, #0000002e), var(--c); }
+.shelf__bk span, .shelf__end span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.shelf__end { flex: none; width: 34px; height: 100%; display: grid; place-items: center; color: #fff; background: #10292d; border-radius: 4px 4px 0 0; font-weight: 600; }
+.shelf__months { display: grid; grid-template-columns: repeat(8, 1fr); padding: 12px 40px 0 0; color: #50666a; }
+.shelf.is-js .shelf__bk { opacity: 0; transform: translateY(-46px); transition: opacity .25s, transform .5s cubic-bezier(.2, .8, .2, 1); }
+.shelf.is-js .shelf__bk.is-in { opacity: 1; transform: none; }
+.shelf.is-js:not(:has(.shelf__bk:nth-child(3).is-in)) .shelf__long, .shelf.is-js:not(:has(.shelf__bk:last-child.is-in)) .shelf__late { opacity: 0; }
+@media (max-width: 639px) { .shelf { height: 440px; margin-top: var(--s-6); padding: 22px 18px 18px; font-size: 12px; } .shelf__says { gap: 8px; } .shelf__says em { font-size: 20px; } .shelf__end { width: 26px; } .shelf__months { padding-right: 32px; } .shelf__bk:nth-child(n+7) span { display: none; } }
+@media (min-width: 1200px) { .shelf__bk span, .shelf__end span { font-size: 15px; } }

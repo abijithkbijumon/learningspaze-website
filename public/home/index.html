@@ -274,11 +274,38 @@
     </div>
   </section>
 
-  <!-- the statement, with word-highlight -->
+  <!-- PROBLEM 2: the statement, with word-highlight, beside the year as a shelf of chapters (pile.js) -->
   <section class="section statement" id="year" data-moment="word-highlight" aria-label="The Class 11 year">
     <div class="wrap">
-      <p class="t-label">Problem 2</p>
-      <p class="mo-wh__text">Depending on the major, a Class 11 student gets only <strong>18 to 27 hours</strong> for each chapter. Most students and parents never see that number, so the first chapters run long and the last ones are rushed.</p>
+      <div class="grid grid--top fill">
+        <div class="span-5">
+          <p class="t-label">Problem 2</p>
+          <p class="mo-wh__text">Depending on the major, a Class 11 student gets only <strong>18 to 27 hours</strong> for each chapter. Most students and parents never see that number, so the first chapters run long and the last ones are rushed.</p>
+        </div>
+        <div class="span-6 start-7 shelf" role="img" aria-label="The school year from July to February as a bookshelf holding the 14 Physics chapters. The first chapters are thick books that take up most of the shelf, and the last ones are squeezed in thin just before the exams.">
+          <div class="shelf__says" aria-hidden="true"><em class="shelf__long">First ones run long</em><em class="shelf__late">Last ones rushed</em></div>
+          <div class="shelf__row" aria-hidden="true">
+          <ol class="shelf__bks">
+            <li class="shelf__bk" style="--w:82;--h:94%;--c:#0b6b70"><span>Units and Measurements</span></li>
+            <li class="shelf__bk" style="--w:74;--h:100%;--c:#0b6b70"><span>Motion in a Straight Line</span></li>
+            <li class="shelf__bk" style="--w:66;--h:91%;--c:#0e6c6f"><span>Motion in a Plane</span></li>
+            <li class="shelf__bk" style="--w:58;--h:97%;--c:#217466"><span>Laws of Motion</span></li>
+            <li class="shelf__bk" style="--w:50;--h:93%;--c:#347a59"><span>Work, Energy and Power</span></li>
+            <li class="shelf__bk" style="--w:42;--h:99%;--c:#457a45"><span>System of Particles</span></li>
+            <li class="shelf__bk" style="--w:36;--h:90%;--c:#597631"><span>Gravitation</span></li>
+            <li class="shelf__bk" style="--w:30;--h:96%;--c:#706e1b"><span>Properties of Solids</span></li>
+            <li class="shelf__bk" style="--w:26;--h:92%;--c:#84650f"></li>
+            <li class="shelf__bk" style="--w:22;--h:98%;--c:#955c0a"></li>
+            <li class="shelf__bk" style="--w:18;--h:91%;--c:#9f540b"></li>
+            <li class="shelf__bk" style="--w:16;--h:95%;--c:#a74b0f"></li>
+            <li class="shelf__bk" style="--w:12;--h:90%;--c:#ae3814"></li>
+            <li class="shelf__bk" style="--w:10;--h:94%;--c:#b42318"></li>
+          </ol>
+          <div class="shelf__end"><span>Exams</span></div>
+          </div>
+          <div class="shelf__months" aria-hidden="true"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span></div>
+        </div>
+      </div>
     </div>
   </section>
 

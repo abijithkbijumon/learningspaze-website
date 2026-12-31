@@ -1,0 +1,3 @@
+/* Page CSS for the demo page: the film under the hero text. The rest is the kit and home.css. */
+.demo__film { display: block; width: 100%; max-width: 1120px; aspect-ratio: 16 / 9; margin: var(--s-4) auto 0;
+  border-radius: 14px; background: var(--p-ink); box-shadow: 0 24px 60px -30px rgb(0 0 0 / .35); }
